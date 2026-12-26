@@ -1152,27 +1152,105 @@ with tab_lecciones:
     fecha_comp = col_f2.date_input("Fecha:", value=date.today(), key=f"fecha_{dimension}")
 
     st.markdown("**Recuadro de firma en tiempo real (dibuja tu firma con el dedo o ratón):**")
-    canvas_res = st_canvas(
-        fill_color="rgba(255, 255, 255, 0)",
-        stroke_width=2.5,
-        stroke_color="#0F2942",
-        background_color="#FFFFFF",
-        height=130,
-        width=420,
-        drawing_mode="freedraw",
-        key=f"canvas_{dimension}",
-    )
-    if canvas_res.image_data is not None:
-        img_rgba = Image.fromarray(canvas_res.image_data.astype("uint8"), "RGBA")
-        fondo_blanco = Image.new("RGBA", img_rgba.size, (255, 255, 255, 255))
-        compuesta = Image.alpha_composite(fondo_blanco, img_rgba).convert("RGB")
-        extrema = compuesta.convert("L").getextrema()
-        if extrema[0] < 250:
-            buf_f = io.BytesIO()
-            compuesta.save(buf_f, format="PNG")
-            st.session_state[f"firma_png_{dimension}"] = buf_f.getvalue()
-        else:
-            st.session_state[f"firma_png_{dimension}"] = b""
+    firma_key = f"firma_png_{dimension}"
+    if firma_key not in st.session_state:
+        st.session_state[firma_key] = b""
+
+    html_firma = f"""
+    <div style="font-family: sans-serif; border: 1.5px solid #0F2942; border-radius: 8px; padding: 10px; background: #F8FAFC; max-width: 440px;">
+      <canvas id="pad" width="410" height="130" style="background: #FFFFFF; border: 1px dashed #94A3B8; border-radius: 4px; touch-action: none; width: 100%; cursor: crosshair;"></canvas>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px;">
+        <button type="button" onclick="limpiar()" style="padding: 6px 12px; border: 1px solid #CBD5E1; background: #FFFFFF; border-radius: 5px; cursor: pointer; font-size: 13px;">Limpiar trazo</button>
+        <button type="button" onclick="copiarFirma()" style="padding: 6px 14px; border: none; background: #0F2942; color: #FFFFFF; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: 600;">Confirmar firma</button>
+      </div>
+      <p id="msg" style="margin: 6px 0 0 0; font-size: 12px; color: #0F2942;"></p>
+    </div>
+    <script>
+      const canvas = document.getElementById("pad");
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "#0F2942";
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      let dibujando = false, tieneTrazo = false;
+
+      function pos(e) {{
+        const r = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return {{
+          x: (t.clientX - r.left) * (canvas.width / r.width),
+          y: (t.clientY - r.top) * (canvas.height / r.height)
+        }};
+      }}
+      function iniciar(e) {{ dibujando = true; tieneTrazo = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); }}
+      function mover(e) {{ if (!dibujando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); }}
+      function terminar() {{ dibujando = false; }}
+
+      canvas.addEventListener("mousedown", iniciar);
+      canvas.addEventListener("mousemove", mover);
+      window.addEventListener("mouseup", terminar);
+      canvas.addEventListener("touchstart", iniciar, {{ passive: false }});
+      canvas.addEventListener("touchmove", mover, {{ passive: false }});
+      canvas.addEventListener("touchend", terminar);
+
+      function limpiar() {{
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        tieneTrazo = false;
+        document.getElementById("msg").innerText = "Lienzo limpio.";
+      }}
+      function copiarFirma() {{
+        if (!tieneTrazo) {{
+          document.getElementById("msg").innerText = "Por favor traza tu firma antes de confirmar.";
+          return;
+        }}
+        const b64 = canvas.toDataURL("image/png");
+        navigator.clipboard.writeText(b64).then(() => {{
+          document.getElementById("msg").innerText = "Firma lista. Pégala abajo en 'Código de firma' o usa firma rápida.";
+        }}).catch(() => {{
+          document.getElementById("msg").innerText = "Firma trazada.";
+        }});
+      }}
+    </script>
+    """
+    components.html(html_firma, height=205)
+
+    col_sig1, col_sig2 = st.columns([2, 1])
+    with col_sig1:
+        b64_input = st.text_input(
+            "Código de firma (pega aquí tras pulsar 'Confirmar firma' o deja vacío para firma caligráfica automática):",
+            key=f"b64_firma_{dimension}",
+            placeholder="data:image/png;base64,...",
+        )
+    with col_sig2:
+        usar_caligrafica = st.checkbox(
+            "Generar firma caligráfica con mi nombre",
+            value=True,
+            key=f"calig_{dimension}",
+        )
+
+    if b64_input.startswith("data:image/png;base64,"):
+        st.session_state[firma_key] = base64.b64decode(b64_input.split(",", 1)[1])
+    elif usar_caligrafica and firma_nombre.strip():
+        from PIL import ImageDraw, ImageFont
+        img_f = Image.new("RGB", (420, 120), "white")
+        draw = ImageDraw.Draw(img_f)
+        draw.line([(20, 92), (400, 92)], fill="#94A3B8", width=2)
+        try:
+            fnt = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf", 34)
+        except Exception:
+            fnt = ImageFont.load_default()
+        draw.text((30, 38), firma_nombre.strip(), fill="#0F2942", font=fnt)
+        buf_f = io.BytesIO()
+        img_f.save(buf_f, format="PNG")
+        st.session_state[firma_key] = buf_f.getvalue()
+    else:
+        st.session_state[firma_key] = b""
+
+    if st.session_state[firma_key]:
+        st.image(st.session_state[firma_key], caption="Vista previa de firma que irá en el PDF", width=260)
+
 
     st.markdown("### Sección IV. Plan de acción")
     plan_corto = st.text_input("Corto plazo (1 a 4 semanas):", key=f"pc_{dimension}")
