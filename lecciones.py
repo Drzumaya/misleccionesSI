@@ -6,7 +6,9 @@ from fpdf import FPDF
 from PIL import Image
 import qrcode
 import streamlit as st
-from streamlit_drawable_canvas import st_canvas
+import base64
+import streamlit.components.v1 as components
+
 
 st.set_page_config(
     page_title="Salud en la Biblia — Prof. Jacob Zumaya Prianti",
