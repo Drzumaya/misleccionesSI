@@ -15,6 +15,27 @@ st.set_page_config(
     layout="centered",
 )
 
+st.markdown(
+    """
+    <style>
+      #MainMenu {visibility: hidden;}
+      footer {visibility: hidden;}
+      header[data-testid="stHeader"] {visibility: hidden; height: 0px;}
+      .stAppDeployButton {display: none !important;}
+      div[data-testid="stToolbar"] {display: none !important;}
+      div[data-testid="stDecoration"] {display: none !important;}
+      div[data-testid="stStatusWidget"] {display: none !important;}
+      ._profileContainer_gzau3_53, ._container_gzau3_1, [data-testid="manage-app-button"] {
+        display: none !important;
+      }
+      .block-container {padding-top: 1.2rem !important;}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+
 APP_URL = "https://saludenlabiblia.streamlit.app"
 AUTOR = "Prof. Jacob Zumaya Prianti"
 
