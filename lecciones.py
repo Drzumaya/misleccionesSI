@@ -1213,7 +1213,7 @@ with tab_lecciones:
       }}
     </script>
     """
-st.iframe(html_firma, height=205)
+    st.iframe(html_firma, height=205)
 
     col_sig1, col_sig2 = st.columns([2, 1])
     with col_sig1:
@@ -1249,6 +1249,7 @@ st.iframe(html_firma, height=205)
 
     if st.session_state[firma_key]:
         st.image(st.session_state[firma_key], caption="Vista previa de firma que irá en el PDF", width=260)
+
 
 
     st.markdown("### Sección IV. Plan de acción")
