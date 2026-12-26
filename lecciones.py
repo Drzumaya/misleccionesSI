@@ -7,6 +7,7 @@ from PIL import Image
 import qrcode
 import streamlit as st
 import base64
+from PIL import Image, ImageDraw
 
 
 st.set_page_config(
@@ -911,6 +912,46 @@ def generar_qr_png(url: str, tamano_px: int = 512) -> bytes:
     img.save(buf, format="PNG")
     return buf.getvalue()
 
+def generar_logo_png(tamano: int) -> bytes:
+    img = Image.new("RGBA", (tamano, tamano), (15, 41, 66, 255))
+    draw = ImageDraw.Draw(img)
+    c = tamano // 2
+
+    # Aro exterior dorado y aro interior claro
+    r_ext = int(tamano * 0.43)
+    r_int = int(tamano * 0.39)
+    grosor = max(2, tamano // 42)
+    draw.ellipse((c - r_ext, c - r_ext, c + r_ext, c + r_ext), outline=(196, 154, 69, 255), width=grosor)
+    draw.ellipse((c - r_int, c - r_int, c + r_int, c + r_int), outline=(235, 224, 198, 255), width=max(1, grosor // 2))
+
+    # Cruz dorada central superior
+    w_cruz = max(4, tamano // 18)
+    h_vert = int(tamano * 0.36)
+    h_horiz = int(tamano * 0.24)
+    y_top = int(tamano * 0.19)
+    y_bar = int(tamano * 0.30)
+    draw.rectangle((c - w_cruz // 2, y_top, c + w_cruz // 2, y_top + h_vert), fill=(212, 175, 55, 255))
+    draw.rectangle((c - h_horiz // 2, y_bar - w_cruz // 2, c + h_horiz // 2, y_bar + w_cruz // 2), fill=(212, 175, 55, 255))
+
+    # Biblia abierta en la base
+    y_lib = int(tamano * 0.56)
+    h_lib = int(tamano * 0.19)
+    w_hoja = int(tamano * 0.25)
+    draw.polygon(
+        [(c, y_lib + 6), (c - w_hoja, y_lib), (c - w_hoja, y_lib + h_lib), (c, y_lib + h_lib + 6)],
+        fill=(255, 255, 255, 255),
+        outline=(196, 154, 69, 255),
+    )
+    draw.polygon(
+        [(c, y_lib + 6), (c + w_hoja, y_lib), (c + w_hoja, y_lib + h_lib), (c, y_lib + h_lib + 6)],
+        fill=(248, 250, 252, 255),
+        outline=(196, 154, 69, 255),
+    )
+
+    buf = io.BytesIO()
+    img.convert("RGB").save(buf, format="PNG")
+    return buf.getvalue()
+
 
 def generar_certificado_bautismo_pdf(
     nombre_candidato: str,
@@ -1406,3 +1447,35 @@ with tab_qr:
         mime="image/png",
     )
 
+    st.divider()
+    st.subheader("Logo Oficial, Favicon e Íconos para Android / PWA Builder")
+    st.write("Descarga estos tres archivos y súbelos a la raíz de tu repositorio en GitHub:")
+
+    logo_512 = generar_logo_png(512)
+    logo_192 = generar_logo_png(192)
+    logo_64 = generar_logo_png(64)
+
+    st.image(logo_192, caption="Vista previa del Logo Oficial (Cruz y Biblia abierta)", width=150)
+
+    col_i1, col_i2, col_i3 = st.columns(3)
+    with col_i1:
+        st.download_button(
+            "⬇️ favicon.png (64x64)",
+            data=logo_64,
+            file_name="favicon.png",
+            mime="image/png",
+        )
+    with col_i2:
+        st.download_button(
+            "⬇️ icon-192.png (192x192)",
+            data=logo_192,
+            file_name="icon-192.png",
+            mime="image/png",
+        )
+    with col_i3:
+        st.download_button(
+            "⬇️ icon-512.png (512x512)",
+            data=logo_512,
+            file_name="icon-512.png",
+            mime="image/png",
+        )
