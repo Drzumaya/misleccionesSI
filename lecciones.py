@@ -1071,9 +1071,41 @@ def generar_certificado_bautismo_pdf(
 st.title("Enseñanzas Bíblicas para la Salud Integral")
 st.caption(f"{AUTOR} | Enfoque filosófico y teológico")
 
-tab_lecciones, tab_bautismo, tab_qr = st.tabs(
-    ["📘 Lecciones y Libros PDF", "🕊️ Certificado Timbrado", "📲 QR Expansible"]
-)
+contestadas = []
+faltantes_lista = []
+filas_revision = []
+
+for dim_nombre in LECCIONES:
+    ok, pend, pts_dim = evaluar_estado_leccion(dim_nombre)
+    if ok:
+        contestadas.append(dim_nombre)
+        estado_txt = "✅ Contestada"
+        detalle_txt = "Lista para PDF"
+    else:
+        faltantes_lista.append(dim_nombre)
+        estado_txt = "⏳ Faltante"
+        detalle_txt = f"Falta: {', '.join(pend[:3])}{'...' if len(pend) > 3 else ''}"
+    filas_revision.append(
+        {
+            "Lección": dim_nombre,
+            "Estado": estado_txt,
+            "Diagnóstico": f"{pts_dim} / 50 pts",
+            "Detalle": detalle_txt,
+        }
+    )
+
+todas_listas = len(contestadas) == len(LECCIONES)
+
+if todas_listas:
+    tab_lecciones, tab_bautismo, tab_qr = st.tabs(
+        ["📘 Lecciones y Libros PDF", "🕊️ Certificado Timbrado", "📲 QR Expansible"]
+    )
+else:
+    tab_lecciones, tab_qr = st.tabs(
+        ["📘 Lecciones y Libros PDF", "📲 QR Expansible"]
+    )
+    tab_bautismo = None
+
 
 # ------------------------------------------------------------------------------
 # PESTAÑA 1: LECCIONES, FIRMA EN TIEMPO REAL Y DESCARGA DE LIBROS COMPLETOS
