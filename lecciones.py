@@ -6,6 +6,7 @@ from fpdf import FPDF
 from PIL import Image
 import qrcode
 import streamlit as st
+from streamlit_drawable_canvas import st_canvas
 
 st.set_page_config(
     page_title="Salud en la Biblia — Prof. Jacob Zumaya Prianti",
@@ -20,13 +21,12 @@ LECCIONES = {
     "1. Salud Física": {
         "subtitulo": "El cuerpo como templo y el contacto equilibrado con el entorno",
         "base_biblica": "Génesis 1:26–29; Salmo 19:1; 1 Corintios 6:19–20; 1 Corintios 10:31 (RV1960)",
-        "panorama": (
-            "La salud física comprende el cuidado integral del organismo mediante el descanso reparador, "
-            "la alimentación sencilla, la hidratación adecuada, el movimiento diario y el contacto armonioso "
-            "con la naturaleza, los animales, el prójimo y la tecnología. Desde Hipócrates y la reforma pro salud "
-            "hasta la medicina moderna del estilo de vida, se confirma que el ritmo circadiano regular y los "
-            "hábitos saludables sostienen la claridad mental y el discernimiento espiritual."
-        ),
+        "panorama": {
+            "explicacion": "La salud física comprende el cuidado integral del organismo mediante el descanso reparador, la alimentación sencilla, la hidratación adecuada, el movimiento diario y el contacto armonioso con la naturaleza, los animales, el prójimo y la tecnología.",
+            "historia": "Su estudio evolucionó desde los tratados hipocráticos sobre dieta y ambiente en la antigüedad, pasando por los movimientos de reforma pro salud e hidroterapia del siglo XIX, hasta la medicina contemporánea del estilo de vida.",
+            "personajes": "Hipócrates (medicina preventiva y dieta), John Harvey Kellogg (hidroterapia y nutrición), Kenneth H. Cooper (ejercicio aeróbico) y Matthew Walker (neurociencia del sueño).",
+            "hallazgos": "La ciencia actual confirma que la sincronización con los ritmos circadianos naturales, la dieta rica en vegetales integrales y la pausa frecuente ante pantallas previenen enfermedades metabólicas y favorecen la neuroplasticidad. Globalmente crece la medicina del estilo de vida y la higiene digital.",
+        },
         "preguntas": [
             (
                 "¿Qué hábito físico actual deteriora mi energía y cómo corregirlo desde hoy? [Correctivo]",
@@ -71,15 +71,26 @@ LECCIONES = {
             "Templo (1 Corintios 6:19): Morada sagrada consagrada a la presencia de Dios; el cuerpo pertenece al Creador (CBA).",
             "Dominio propio (1 Corintios 9:25): Capacidad dada por el Espíritu Santo para gobernar apetitos y hábitos (CBA).",
         ],
+        "bibliografia": [
+            "Asociación General de los Adventistas del Séptimo Día. (2015). Creencias de los Adventistas del Séptimo Día. ACES.",
+            "Cooper, K. H. (1968). Aerobics. M. Evans and Company.",
+            "Hipócrates. (1983). Tratados hipocráticos (Vol. 1). Gredos.",
+            "Kellogg, J. H. (1903). Rational hydrotherapy. F. A. Davis Company.",
+            "Pollan, M. (2008). In defense of food: An eater's manifesto. Penguin Press.",
+            "Reina-Valera 1960. (1960). Santa Biblia: Antiguo y Nuevo Testamento. Sociedades Bíblicas Unidas.",
+            "Walker, M. (2017). Why we sleep: Unlocking the power of sleep and dreams. Scribner.",
+            "White, E. G. (1905). El ministerio de curación. ACES.",
+        ],
     },
     "2. Salud Mental": {
         "subtitulo": "Disciplina de lo que aprendemos y sabiduría al responder",
         "base_biblica": "Filipenses 4:8; Romanos 12:2; Proverbios 4:23; Santiago 1:19 (RV1960)",
-        "panorama": (
-            "La salud mental abarca la selección rigurosa de lo que leemos, vemos y oímos, el pensamiento crítico "
-            "y la respuesta serena ante los estímulos diarios. La ciencia cognitiva confirma que la multitarea digital "
-            "fragmenta la atención, mientras que el estudio profundo y la renovación bíblica fortalecen la mente."
-        ),
+        "panorama": {
+            "explicacion": "La salud mental abarca la selección rigurosa de lo que leemos, vemos y oímos, la claridad de pensamiento, el aprendizaje continuo y la forma sabia en que respondemos a los estímulos diarios.",
+            "historia": "Desde la psicología experimental de finales del siglo XIX hasta la ciencia cognitiva y la neurociencia actual, se ha comprobado que los hábitos de atención moldean las redes cerebrales y el juicio moral.",
+            "personajes": "William James (atención voluntaria), Daniel Kahneman (sesgos y pensamiento deliberado), Carol S. Dweck (mentalidad de crecimiento) y Cal Newport (trabajo profundo).",
+            "hallazgos": "La investigación reciente demuestra que la multitarea digital fragmenta la memoria de trabajo y eleva la fatiga cognitiva, mientras que la lectura profunda y la pausa sin pantallas fortalecen la reserva mental. Globalmente crece la higiene de la atención.",
+        },
         "preguntas": [
             (
                 "¿Qué contenidos digitales o audiovisuales debo filtrar hoy para proteger mi mente? [Correctivo]",
@@ -124,15 +135,24 @@ LECCIONES = {
             "Entendimiento (Romanos 12:2): Facultad racional y moral iluminada por el Espíritu Santo para discernir la voluntad divina (CBA).",
             "Sabiduría (Proverbios 4:7): Aplicación práctica del conocimiento de Dios a las decisiones diarias (CBA).",
         ],
+        "bibliografia": [
+            "Dweck, C. S. (2006). Mindset: The new psychology of success. Random House.",
+            "James, W. (1890). The principles of psychology (Vol. 1). Henry Holt.",
+            "Kahneman, D. (2011). Thinking, fast and slow. Farrar, Straus and Giroux.",
+            "Newport, C. (2016). Deep work: Rules for focused success in a distracted world. Grand Central Publishing.",
+            "Reina-Valera 1960. (1960). Santa Biblia: Antiguo y Nuevo Testamento. Sociedades Bíblicas Unidas.",
+            "White, E. G. (1903). La educación. ACES.",
+        ],
     },
     "3. Salud Espiritual": {
         "subtitulo": "Jesús como Salvador, estudio bíblico, templo y segunda venida",
         "base_biblica": "Juan 1:12; Salmo 119:105; Hebreos 10:25; Juan 14:3 (RV1960)",
-        "panorama": (
-            "La salud espiritual da sentido a todas las mejoras en las demás dimensiones del ser. Se fundamenta "
-            "en aceptar a Jesús como Salvador personal, estudiar cada día la Biblia, congregarse fielmente en el "
-            "templo y vivir con la esperanza activa de su segunda venida."
-        ),
+        "panorama": {
+            "explicacion": "La salud espiritual constituye el eje que da sentido a todas las mejoras en las demás dimensiones del ser, fundamentada en aceptar a Jesús como Salvador personal, estudiar diariamente la Biblia, congregarse en el templo y vivir con la esperanza de su segunda venida.",
+            "historia": "A lo largo de la revelación bíblica y de la psicología del sentido en el siglo XX, se ha observado que una fe viva y valores trascendentes sostienen la integridad humana aun en pruebas extremas.",
+            "personajes": "Viktor E. Frankl (logoterapia y sentido de vida), Robert A. Emmons (ciencia de la gratitud), Harold G. Koenig (religiosidad y salud) y Kenneth I. Pargament (afrontamiento espiritual).",
+            "hallazgos": "Estudios longitudinales actuales confirman que la práctica devocional diaria, el estudio bíblico y la participación comunitaria en el templo reducen la desesperanza y fortalecen la coherencia moral. Globalmente crece el interés por el bienestar espiritual integrado.",
+        },
         "preguntas": [
             (
                 "¿Cómo renovar hoy mi aceptación personal de Jesús como mi Salvador y Señor? [Correctivo]",
@@ -177,15 +197,25 @@ LECCIONES = {
             "Salvación (Juan 1:12): Restauración a la comunión con Dios por la gracia mediante la fe en Cristo (CBA).",
             "Segunda venida (Juan 14:3): Regreso literal, visible y glorioso de Jesús para redimir a su pueblo (CBA).",
         ],
+        "bibliografia": [
+            "Asociación General de los Adventistas del Séptimo Día. (2015). Creencias de los Adventistas del Séptimo Día. ACES.",
+            "Emmons, R. A. (2007). Thanks! How the new science of gratitude can make you happier. Houghton Mifflin.",
+            "Frankl, V. E. (1946). El hombre en busca de sentido. Herder.",
+            "Koenig, H. G. (2012). Religion, spirituality, and health: The research and clinical implications. ISRN Psychiatry, 2012, 278730.",
+            "Pargament, K. I. (1997). The psychology of religion and coping. Guilford Press.",
+            "Reina-Valera 1960. (1960). Santa Biblia: Antiguo y Nuevo Testamento. Sociedades Bíblicas Unidas.",
+            "White, E. G. (1892). El camino a Cristo. ACES.",
+        ],
     },
     "4. Salud Temporal": {
         "subtitulo": "Modelos temporales Cronos y Kairós y complementariedad C&K",
         "base_biblica": "Éxodo 20:8–11; Eclesiastés 3:1; Salmo 90:12; Efesios 5:16 (RV1960)",
-        "panorama": (
-            "La salud temporal armoniza el tiempo medible del reloj (Cronos) con el tiempo oportuno y sagrado "
-            "(Kairós). Conocer qué modelo predomina en nosotros evita la ansiedad de la prisa o la parálisis de la "
-            "improvisación, encontrando en el sábado semanal la plenitud de la complementariedad C&K."
-        ),
+        "panorama": {
+            "explicacion": "La salud temporal armoniza la administración ordenada del tiempo medible del reloj (Cronos) con la vivencia profunda del tiempo oportuno y sagrado (Kairós), teniendo en el sábado semanal la plenitud de la complementariedad C&K.",
+            "historia": "Desde la institución del sábado en la Creación y la distinción filosófica griega entre cronos y kairós hasta la cronobiología y la gestión contemporánea del tiempo, se ha estudiado la necesidad humana de alternar estructura y reposo.",
+            "personajes": "Abraham Joshua Heschel (teología del sábado como arquitectura en el tiempo), Paul Tillich (análisis de cronos y kairós), Peter F. Drucker (eficacia ejecutiva) y Oliver Burkeman (finitud y atención plena).",
+            "hallazgos": "La investigación sobre el agotamiento laboral demuestra que las pausas semanales completas de desconexión digital y laboral restauran la creatividad y protegen el corazón. Globalmente crece el movimiento del descanso sabático semanal.",
+        },
         "preguntas": [
             (
                 "¿Qué modelo temporal (Cronos o Kairós) predomina hoy en mi vida y qué desequilibrio me genera? [Correctivo]",
@@ -230,15 +260,24 @@ LECCIONES = {
             "Sábado (Éxodo 20:8–11): Séptimo día instituido por Dios como memorial de la Creación y redención (CBA).",
             "Tiempo oportuno (Efesios 5:16): Ocasión provista por Dios para hacer el bien con sabiduría (CBA).",
         ],
+        "bibliografia": [
+            "Burkeman, O. (2021). Four thousand weeks: Time management for mortals. Farrar, Straus and Giroux.",
+            "Drucker, P. F. (1967). The effective executive. Harper & Row.",
+            "Heschel, A. J. (1951). The Sabbath: Its meaning for modern man. Farrar, Straus and Young.",
+            "Reina-Valera 1960. (1960). Santa Biblia: Antiguo y Nuevo Testamento. Sociedades Bíblicas Unidas.",
+            "Tillich, P. (1963). Systematic theology (Vol. 3). University of Chicago Press.",
+            "White, E. G. (1900). Palabras de vida del gran Maestro. ACES.",
+        ],
     },
     "5. Salud Social": {
         "subtitulo": "Madurez personal e interés genuino por la felicidad de los demás",
         "base_biblica": "Proverbios 17:17; Eclesiastés 4:9–10; Gálatas 6:2; Mateo 5:37 (RV1960)",
-        "panorama": (
-            "La salud social consiste en alcanzar la madurez para atender nuestras necesidades integrales y "
-            "cultivar un interés sincero por el bienestar de los demás. Los estudios longitudinales demuestran "
-            "que las relaciones cálidas, empáticas y con límites claros sostienen la salud física y espiritual."
-        ),
+        "panorama": {
+            "explicacion": "La salud social consiste en alcanzar la madurez para atender nuestras necesidades integrales y cultivar un interés sincero por el bienestar, la dignidad y la felicidad de los demás.",
+            "historia": "Desde la ética relacional clásica y la sociología comunitaria del siglo XX hasta los estudios longitudinales del desarrollo adulto, la ciencia ha comprobado que la calidad de los vínculos humanos sostiene la salud y la longevidad.",
+            "personajes": "John Bowlby (teoría del apego), Robert D. Putnam (capital social), Marshall B. Rosenberg (comunicación no violenta) y Robert Waldinger (Estudio de Harvard sobre el Desarrollo Adulto).",
+            "hallazgos": "La investigación clínica reciente confirma que el aislamiento crónico eleva el riesgo cardiovascular, mientras que las comunidades de confianza y apoyo mutuo fortalecen la resiliencia mental y espiritual. Globalmente crece la búsqueda de vínculos presenciales auténticos.",
+        },
         "preguntas": [
             (
                 "¿Qué actitud egoísta o defensiva daña hoy mis relaciones cercanas y cómo corregirla? [Correctivo]",
@@ -283,15 +322,24 @@ LECCIONES = {
             "Prójimo (Lucas 10:29–37): Todo ser humano que necesita compasión, ayuda y respeto (CBA).",
             "Comunión (1 Juan 1:7): Participación mutua en la fe, el amor y el servicio cristiano (CBA).",
         ],
+        "bibliografia": [
+            "Bowlby, J. (1988). A secure base: Parent-child attachment and healthy human development. Basic Books.",
+            "Putnam, R. D. (2000). Bowling alone: The collapse and revival of American community. Simon & Schuster.",
+            "Reina-Valera 1960. (1960). Santa Biblia: Antiguo y Nuevo Testamento. Sociedades Bíblicas Unidas.",
+            "Rosenberg, M. B. (2015). Nonviolent communication: A language of life (3.ª ed.). PuddleDancer Press.",
+            "Waldinger, R., & Schulz, M. (2023). The good life: Lessons from the world's longest scientific study of happiness. Simon & Schuster.",
+            "White, E. G. (1952). El hogar cristiano. ACES.",
+        ],
     },
     "6. Salud Emocional": {
         "subtitulo": "Susceptibilidad a la ofensa, triple perdón y libertad interior",
         "base_biblica": "Colosenses 3:13; Efesios 4:31–32; Salmo 103:12; Filipenses 3:13–14 (RV1960)",
-        "panorama": (
-            "La salud emocional integra el gobierno de las emociones, la conciencia de nuestra susceptibilidad "
-            "para sentirnos ofendidos, el poder del perdón divino, el perdón propio y el perdón a otros, así como "
-            "la libertad de aceptar un pasado perdonado, disfrutar el presente y forjar el futuro en Cristo."
-        ),
+        "panorama": {
+            "explicacion": "La salud emocional integra el gobierno de las emociones, la conciencia de nuestra susceptibilidad para sentirnos ofendidos, el poder del perdón divino, el propio y hacia otros, así como la libertad de aceptar un pasado perdonado, disfrutar el presente y forjar el futuro.",
+            "historia": "Desde la reflexión clásica sobre las pasiones hasta la teoría de la inteligencia emocional, la regulación afectiva y la psicología del perdón, se ha demostrado que las emociones no gestionadas alteran los sistemas nervioso, endocrino e inmune.",
+            "personajes": "Daniel Goleman (inteligencia emocional), Lisa Feldman Barrett (granularidad emocional), James J. Gross (regulación afectiva), Everett L. Worthington Jr. (ciencia del perdón) y Kristin Neff (autocompasión).",
+            "hallazgos": "Estudios clínicos recientes confirman que practicar el perdón y reevaluar cognitivamente las ofensas reduce la presión arterial, disminuye la rumiación ansiosa y mejora el descanso. Globalmente crece la educación emocional preventiva.",
+        },
         "preguntas": [
             (
                 "¿Qué situaciones detonan mi susceptibilidad a sentirme ofendido y cómo responder con madurez? [Correctivo]",
@@ -336,15 +384,25 @@ LECCIONES = {
             "Perdón (Colosenses 3:13): Remisión gratuita de la culpa concedida por Dios en Cristo y extendida al prójimo (CBA).",
             "Paz de Dios (Filipenses 4:7): Serenidad profunda del corazón que guarda la mente en Cristo (CBA).",
         ],
+        "bibliografia": [
+            "Barrett, L. F. (2017). How emotions are made: The secret life of the brain. Houghton Mifflin Harcourt.",
+            "Goleman, D. (1995). Emotional intelligence. Bantam Books.",
+            "Gross, J. J. (2015). Emotion regulation: Current status and future prospects. Psychological Inquiry, 26(1), 1–26.",
+            "Neff, K. (2011). Self-compassion: The proven power of being kind to yourself. William Morrow.",
+            "Reina-Valera 1960. (1960). Santa Biblia: Antiguo y Nuevo Testamento. Sociedades Bíblicas Unidas.",
+            "White, E. G. (1896). El discurso maestro de Jesucristo. ACES.",
+            "Worthington, E. L., Jr. (2006). Forgiveness and reconciliation: Theory and application. Routledge.",
+        ],
     },
     "7. Salud Económica": {
         "subtitulo": "Generación sabia de riqueza, diezmo fiel y administración justa",
         "base_biblica": "Deuteronomio 8:18; Malaquías 3:10; 2 Corintios 9:7; Proverbios 27:23 (RV1960)",
-        "panorama": (
-            "La salud económica reconoce a Dios como fuente de sabiduría para generar ingresos honestos, "
-            "establece el diezmo y las ofrendas como vínculo sagrado con el Creador, y promueve el presupuesto "
-            "ordenado, el ahorro preventivo y la generosidad sabia."
-        ),
+        "panorama": {
+            "explicacion": "La salud económica reconoce a Dios como fuente de sabiduría para generar ingresos honestos, establece el diezmo y las ofrendas como vínculo sagrado con el Creador, y promueve el presupuesto ordenado, el ahorro preventivo y la generosidad sabia.",
+            "historia": "Desde los principios bíblicos de mayordomía, primicias y justicia económica hasta la economía del comportamiento y la educación financiera doméstica moderna, se ha comprobado que la disciplina y los valores éticos pesan más que el nivel de ingreso.",
+            "personajes": "Amartya Sen (capacidades y desarrollo humano), Richard H. Thaler (economía del comportamiento), Morgan Housel (psicología del dinero) y Elizabeth Warren (presupuesto equilibrado).",
+            "hallazgos": "Investigaciones recientes demuestran que automatizar el ahorro, registrar gastos y practicar la generosidad planificada reducen el estrés financiero y fortalecen la estabilidad del hogar. Globalmente crece la educación financiera personal y el consumo consciente.",
+        },
         "preguntas": [
             (
                 "¿Qué fuga de dinero o desorden presupuestal debo corregir este mes en mi economía? [Correctivo]",
@@ -389,15 +447,24 @@ LECCIONES = {
             "Diezmo (Malaquías 3:10): Décima parte de todo ingreso que pertenece a Dios para el sostén del ministerio (CBA).",
             "Mayordomía (1 Corintios 4:2): Administración fiel y responsable de los bienes confiados por Dios (CBA).",
         ],
+        "bibliografia": [
+            "Housel, M. (2020). The psychology of money: Timeless lessons on wealth, greed, and happiness. Harriman House.",
+            "Reina-Valera 1960. (1960). Santa Biblia: Antiguo y Nuevo Testamento. Sociedades Bíblicas Unidas.",
+            "Sen, A. (1999). Development as freedom. Alfred A. Knopf.",
+            "Thaler, R. H. (2015). Misbehaving: The making of behavioral economics. W. W. Norton.",
+            "Warren, E., & Tyagi, A. W. (2005). All your worth: The ultimate lifetime money plan. Free Press.",
+            "White, E. G. (1940). Consejos sobre mayordomía cristiana. ACES.",
+        ],
     },
     "8. Salud Financiera": {
         "subtitulo": "Desarrollo y expansión empresarial para glorificar a Dios y predicar",
         "base_biblica": "Mateo 25:14–21; Proverbios 22:29; Eclesiastés 11:1–2; Mateo 28:19–20 (RV1960)",
-        "panorama": (
-            "La salud financiera impulsa el desarrollo y expansión ética de empresas y proyectos para glorificar "
-            "a Dios, crear empleo digno y sostener el avance del evangelio, aplicando diversificación prudente, "
-            "transparencia y delegación."
-        ),
+        "panorama": {
+            "explicacion": "La salud financiera impulsa el desarrollo y expansión ética de empresas y proyectos para glorificar a Dios, crear empleo digno y sostener el avance del evangelio, aplicando diversificación prudente, transparencia y delegación.",
+            "historia": "Desde la parábola bíblica de los talentos y el emprendimiento ético hasta la teoría moderna de la estrategia empresarial, la innovación con propósito y las finanzas sostenibles, se ha estudiado cómo las organizaciones prosperan cuando crean valor genuino y sirven a la sociedad.",
+            "personajes": "Peter F. Drucker (innovación y gestión empresarial), Benjamin Graham (inversión prudente y margen de seguridad), Michael E. Porter (estrategia y creación de valor compartido) y Muhammad Yunus (emprendimiento social).",
+            "hallazgos": "Las tendencias actuales muestran que las empresas con propósito ético claro, transparencia financiera y diversificación prudente logran mayor confianza de clientes y sostenibilidad a largo plazo.",
+        },
         "preguntas": [
             (
                 "¿Qué debilidad administrativa o falta de visión frena hoy el crecimiento sano de mis proyectos? [Correctivo]",
@@ -442,8 +509,35 @@ LECCIONES = {
             "Talentos (Mateo 25:15): Dones, capacidades y capital que Dios confía para multiplicar en su servicio (CBA).",
             "Misión (Mateo 28:19–20): Encargo de Cristo de compartir el evangelio eterno a todas las naciones (CBA).",
         ],
+        "bibliografia": [
+            "Drucker, P. F. (1967). The effective executive. Harper & Row.",
+            "Graham, B. (2006). The intelligent investor (Ed. rev.). HarperBusiness.",
+            "Porter, M. E., & Kramer, M. R. (2011). Creating shared value. Harvard Business Review, 89(1/2), 62–77.",
+            "Reina-Valera 1960. (1960). Santa Biblia: Antiguo y Nuevo Testamento. Sociedades Bíblicas Unidas.",
+            "White, E. G. (1940). Consejos sobre mayordomía cristiana. ACES.",
+            "Yunus, M. (2007). Creating a world without poverty: Social business and the future of capitalism. PublicAffairs.",
+        ],
     },
 }
+
+class LibroPDF(FPDF):
+    def __init__(self, mostrar_pie: bool = True):
+        super().__init__(orientation="P", unit="mm", format="Letter")
+        self.mostrar_pie = mostrar_pie
+
+    def footer(self):
+        if not self.mostrar_pie or self.page_no() == 1:
+            return
+        self.set_y(-15)
+        self.set_font("Times", "I", 9)
+        self.set_text_color(100, 100, 100)
+        self.cell(
+            0,
+            8,
+            limpiar_texto_pdf(f"Enseñanzas Bíblicas para la Salud Integral — Página {self.page_no()}"),
+            align="C",
+        )
+
 
 def limpiar_texto_pdf(texto: str) -> str:
     reemplazos = {
@@ -462,13 +556,19 @@ def limpiar_texto_pdf(texto: str) -> str:
     return texto.encode("latin-1", "replace").decode("latin-1")
 
 
+def extraer_firma_png(dim: str) -> bytes | None:
+    raw = st.session_state.get(f"firma_png_{dim}")
+    if isinstance(raw, (bytes, bytearray)) and len(raw) > 0:
+        return bytes(raw)
+    return None
+
+
 def evaluar_estado_leccion(dim: str) -> tuple[bool, list[str], int]:
     datos = LECCIONES[dim]
     faltantes = []
 
     for idx in range(1, 6):
-        val = st.session_state.get(f"resp_{dim}_{idx}", "").strip()
-        if not val:
+        if not st.session_state.get(f"resp_{dim}_{idx}", "").strip():
             faltantes.append(f"Pregunta {idx}")
 
     comp_txt = st.session_state.get(f"comp_{dim}", "").strip()
@@ -479,8 +579,11 @@ def evaluar_estado_leccion(dim: str) -> tuple[bool, list[str], int]:
     if not st.session_state.get(f"acepto_{dim}", False):
         faltantes.append("Casilla de aceptación del compromiso")
 
-    if not st.session_state.get(f"firma_{dim}", "").strip():
-        faltantes.append("Nombre y firma personal")
+    if not st.session_state.get(f"firma_nombre_{dim}", "").strip():
+        faltantes.append("Nombre del firmante")
+
+    if extraer_firma_png(dim) is None:
+        faltantes.append("Trazo de firma en el recuadro")
 
     if not st.session_state.get(f"pc_{dim}", "").strip():
         faltantes.append("Plan corto plazo")
@@ -493,174 +596,257 @@ def evaluar_estado_leccion(dim: str) -> tuple[bool, list[str], int]:
     return (len(faltantes) == 0), faltantes, sum(puntajes)
 
 
-def generar_leccion_pdf(dim: str) -> bytes:
+def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
     datos = LECCIONES[dim]
-    pdf = FPDF(orientation="P", unit="mm", format="Letter")
-    pdf.set_margins(22, 20, 22)
-    pdf.set_auto_page_break(auto=True, margin=20)
-    pdf.add_page()
+    pan = datos["panorama"]
 
     pdf.set_font("Times", "B", 10)
     pdf.set_text_color(140, 105, 35)
-    pdf.cell(
-        0,
-        5,
-        limpiar_texto_pdf("ENSEÑANZAS BÍBLICAS PARA LA SALUD INTEGRAL"),
-        align="C",
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
+    pdf.cell(0, 5, limpiar_texto_pdf("ENSEÑANZAS BÍBLICAS PARA LA SALUD INTEGRAL"), align="C", new_x="LMARGIN", new_y="NEXT")
 
-    pdf.set_font("Times", "B", 16)
+    pdf.set_font("Times", "B", 15.5)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(0, 9, limpiar_texto_pdf(dim), align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 8.5, limpiar_texto_pdf(dim), align="C", new_x="LMARGIN", new_y="NEXT")
 
-    pdf.set_font("Times", "I", 11)
+    pdf.set_font("Times", "I", 10.5)
     pdf.set_text_color(60, 60, 60)
-    pdf.cell(
-        0,
-        6,
-        limpiar_texto_pdf(datos["subtitulo"]),
-        align="C",
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
+    pdf.cell(0, 5.5, limpiar_texto_pdf(datos["subtitulo"]), align="C", new_x="LMARGIN", new_y="NEXT")
 
     pdf.set_font("Times", "", 9.5)
-    pdf.cell(
-        0,
-        5,
-        limpiar_texto_pdf(f"{AUTOR} | Base bíblica: {datos['base_biblica']}"),
-        align="C",
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
-    pdf.ln(3)
+    pdf.cell(0, 5, limpiar_texto_pdf(f"{AUTOR} | Base bíblica: {datos['base_biblica']}"), align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2.5)
     pdf.set_draw_color(15, 41, 66)
     pdf.line(22, pdf.get_y(), 193.9, pdf.get_y())
-    pdf.ln(4)
+    pdf.ln(3.5)
 
+    # Panorama general en 4 subapartados
     pdf.set_font("Times", "B", 11.5)
     pdf.set_text_color(15, 41, 66)
     pdf.cell(0, 6, "Panorama general", new_x="LMARGIN", new_y="NEXT")
-    pdf.set_font("Times", "", 10.5)
-    pdf.set_text_color(25, 25, 25)
-    pdf.multi_cell(0, 5.5, limpiar_texto_pdf(datos["panorama"]), align="J")
-    pdf.ln(3)
-
-    pdf.set_font("Times", "B", 11.5)
-    pdf.set_text_color(15, 41, 66)
-    pdf.cell(
-        0,
-        6,
-        limpiar_texto_pdf("Sección I. Preguntas y respuestas de aplicación práctica"),
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
-    pdf.ln(1)
-
-    for idx, (preg, cita, _) in enumerate(datos["preguntas"], start=1):
-        resp = st.session_state.get(f"resp_{dim}_{idx}", "").strip()
-        pdf.set_font("Times", "B", 10.5)
-        pdf.set_text_color(20, 20, 20)
-        pdf.multi_cell(0, 5.2, limpiar_texto_pdf(f"{idx}. {preg}"), align="J")
-
-        pdf.set_font("Times", "", 10.5)
-        pdf.set_text_color(15, 41, 66)
-        pdf.multi_cell(0, 5.2, limpiar_texto_pdf(f"Respuesta: {resp}"), align="J")
-
-        pdf.set_font("Times", "I", 9.5)
-        pdf.set_text_color(75, 75, 75)
-        pdf.multi_cell(0, 4.8, limpiar_texto_pdf(f"Fundamento bíblico: {cita}"), align="J")
-        pdf.ln(2.5)
-
-    puntajes = [st.session_state.get(f"lik_{dim}_{i}", 3) for i in range(1, 11)]
-    total_pts = sum(puntajes)
-    promedio_pts = total_pts / 10.0
-    if total_pts <= 20:
-        nivel = "Atención urgente"
-    elif total_pts <= 32:
-        nivel = "En formación"
-    elif total_pts <= 42:
-        nivel = "Desarrollo firme"
-    else:
-        nivel = "Mayordomía madura"
-
-    pdf.set_font("Times", "B", 11.5)
-    pdf.set_text_color(15, 41, 66)
-    pdf.cell(
-        0,
-        6,
-        limpiar_texto_pdf("Sección II. Diagnóstico de la Salud Integral (Escala Likert 1 a 5)"),
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
     pdf.set_font("Times", "", 10)
     pdf.set_text_color(25, 25, 25)
+    subpan = [
+        ("Explicación del tema: ", pan["explicacion"]),
+        ("Breve historia de su estudio: ", pan["historia"]),
+        ("Personajes principales que han aportado a la ciencia: ", pan["personajes"]),
+        ("Últimos hallazgos y tendencias globales: ", pan["hallazgos"]),
+    ]
+    for etiqueta, texto in subpan:
+        pdf.multi_cell(0, 5, limpiar_texto_pdf(f"- {etiqueta}{texto}"), align="J")
+    pdf.ln(2.5)
+
+    # Sección I
+    pdf.set_font("Times", "B", 11.5)
+    pdf.set_text_color(15, 41, 66)
+    pdf.cell(0, 6, limpiar_texto_pdf("Sección I. Preguntas de aplicación práctica"), new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(1)
+
+    for idx, (preg, cita, orientacion) in enumerate(datos["preguntas"], start=1):
+        pdf.set_font("Times", "B", 10.2)
+        pdf.set_text_color(20, 20, 20)
+        pdf.multi_cell(0, 5, limpiar_texto_pdf(f"{idx}. {preg}"), align="J")
+
+        if contestada:
+            resp = st.session_state.get(f"resp_{dim}_{idx}", "").strip()
+            pdf.set_font("Times", "", 10.2)
+            pdf.set_text_color(15, 41, 66)
+            pdf.multi_cell(0, 5, limpiar_texto_pdf(f"Respuesta: {resp}"), align="J")
+        else:
+            pdf.set_font("Times", "", 10)
+            pdf.set_text_color(70, 70, 70)
+            pdf.cell(0, 5.5, "Respuesta: ___________________________________________________________________", new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(0, 5.5, "______________________________________________________________________________", new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(0, 5.5, "______________________________________________________________________________", new_x="LMARGIN", new_y="NEXT")
+
+        pdf.set_font("Times", "I", 9.5)
+        pdf.set_text_color(65, 65, 65)
+        pdf.multi_cell(0, 4.7, limpiar_texto_pdf(f"Cita bíblica: {cita}"), align="J")
+        pdf.set_font("Times", "", 9.2)
+        pdf.multi_cell(0, 4.6, limpiar_texto_pdf(f"Orientación práctica: {orientacion}"), align="J")
+        pdf.ln(2)
+
+    # Sección II
+    pdf.set_font("Times", "B", 11.5)
+    pdf.set_text_color(15, 41, 66)
+    pdf.cell(0, 6, limpiar_texto_pdf("Sección II. Diagnóstico de la Salud Integral (Escala Likert 1 a 5)"), new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Times", "", 9.8)
+    pdf.set_text_color(25, 25, 25)
+
+    puntajes = [st.session_state.get(f"lik_{dim}_{i}", 3) for i in range(1, 11)]
     for idx, (item, pts) in enumerate(zip(datos["likert"], puntajes), start=1):
-        pdf.multi_cell(
-            0, 5, limpiar_texto_pdf(f"{idx}. {item} — [{pts} / 5 pts]"), align="L"
-        )
+        marca = f"[{pts} / 5 pts]" if contestada else "[ 1 ]  [ 2 ]  [ 3 ]  [ 4 ]  [ 5 ]"
+        pdf.multi_cell(0, 4.8, limpiar_texto_pdf(f"{idx}. {item}  {marca}"), align="L")
 
     pdf.ln(1.5)
-    pdf.set_font("Times", "B", 10.5)
-    pdf.set_text_color(15, 41, 66)
-    pdf.cell(
-        0,
-        6,
-        limpiar_texto_pdf(
-            f"Resultado: {total_pts} / 50 puntos | Promedio: {promedio_pts:.1f} / 5.0 | Nivel: {nivel}"
-        ),
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
-    pdf.ln(3)
-
-    compromiso = st.session_state.get(f"comp_{dim}", "").strip()
-    firma = st.session_state.get(f"firma_{dim}", "").strip()
-    fecha_comp = str(st.session_state.get(f"fecha_{dim}", date.today()))
-
-    pdf.set_font("Times", "B", 11.5)
-    pdf.set_text_color(15, 41, 66)
-    pdf.cell(
-        0,
-        6,
-        limpiar_texto_pdf("Sección III. Mi compromiso personal y con Dios"),
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
-    pdf.set_font("Times", "", 10.5)
-    pdf.set_text_color(25, 25, 25)
-    pdf.multi_cell(0, 5.5, limpiar_texto_pdf(compromiso), align="J")
-    pdf.ln(2)
     pdf.set_font("Times", "B", 10)
-    pdf.cell(
-        0,
-        5.5,
-        limpiar_texto_pdf(
-            f"Compromiso aceptado y firmado por: {firma} | Fecha: {fecha_comp}"
-        ),
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
-    pdf.ln(3)
+    pdf.set_text_color(15, 41, 66)
+    if contestada:
+        total_pts = sum(puntajes)
+        prom = total_pts / 10.0
+        nivel = "Atención urgente" if total_pts <= 20 else ("En formación" if total_pts <= 32 else ("Desarrollo firme" if total_pts <= 42 else "Mayordomía madura"))
+        pdf.cell(0, 5.5, limpiar_texto_pdf(f"Resultado: {total_pts} / 50 puntos | Promedio: {prom:.1f} / 5.0 | Nivel: {nivel}"), new_x="LMARGIN", new_y="NEXT")
+    else:
+        pdf.cell(0, 5.5, limpiar_texto_pdf("Puntaje obtenido: ____ / 50 | Promedio: ____ / 5.0 (10-20 Urgente | 21-32 Formación | 33-42 Firme | 43-50 Madura)"), new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2.5)
 
-    pc = st.session_state.get(f"pc_{dim}", "").strip()
-    pm = st.session_state.get(f"pm_{dim}", "").strip()
-    pl = st.session_state.get(f"pl_{dim}", "").strip()
-
+    # Sección III
     pdf.set_font("Times", "B", 11.5)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(
-        0, 6, limpiar_texto_pdf("Sección IV. Plan de acción"), new_x="LMARGIN", new_y="NEXT"
-    )
-    pdf.set_font("Times", "", 10.5)
+    pdf.cell(0, 6, limpiar_texto_pdf("Sección III. Mi compromiso personal y con Dios"), new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Times", "", 10)
     pdf.set_text_color(25, 25, 25)
-    pdf.multi_cell(0, 5.2, limpiar_texto_pdf(f"- Corto plazo (1 a 4 semanas): {pc}"), align="J")
-    pdf.multi_cell(0, 5.2, limpiar_texto_pdf(f"- Mediano plazo (2 a 6 meses): {pm}"), align="J")
-    pdf.multi_cell(0, 5.2, limpiar_texto_pdf(f"- Largo plazo (1 año o más): {pl}"), align="J")
 
+    if contestada:
+        compromiso = st.session_state.get(f"comp_{dim}", "").strip()
+        firma_nombre = st.session_state.get(f"firma_nombre_{dim}", "").strip()
+        fecha_comp = str(st.session_state.get(f"fecha_{dim}", date.today()))
+        pdf.multi_cell(0, 5.2, limpiar_texto_pdf(compromiso), align="J")
+        pdf.ln(2)
+        firma_bytes = extraer_firma_png(dim)
+        if firma_bytes:
+            if pdf.get_y() > 235:
+                pdf.add_page()
+            y_img = pdf.get_y()
+            pdf.image(io.BytesIO(firma_bytes), x=25, y=y_img, w=58, h=18)
+            pdf.set_y(y_img + 19)
+        pdf.set_font("Times", "B", 10)
+        pdf.cell(0, 5.5, limpiar_texto_pdf(f"Firmado por: {firma_nombre}   |   Fecha: {fecha_comp}"), new_x="LMARGIN", new_y="NEXT")
+    else:
+        pdf.multi_cell(0, 5.2, limpiar_texto_pdf(f"{datos['compromiso_base']} ___________________________________________________________"), align="J")
+        pdf.ln(8)
+        pdf.cell(0, 5.5, limpiar_texto_pdf("Firma personal: ____________________________________   Fecha: __________________"), new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2.5)
+
+    # Sección IV
+    pdf.set_font("Times", "B", 11.5)
+    pdf.set_text_color(15, 41, 66)
+    pdf.cell(0, 6, limpiar_texto_pdf("Sección IV. Plan de acción"), new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Times", "", 10)
+    pdf.set_text_color(25, 25, 25)
+    if contestada:
+        pdf.multi_cell(0, 5, limpiar_texto_pdf(f"- Corto plazo (1 a 4 semanas): {st.session_state.get(f'pc_{dim}', '').strip()}"), align="J")
+        pdf.multi_cell(0, 5, limpiar_texto_pdf(f"- Mediano plazo (2 a 6 meses): {st.session_state.get(f'pm_{dim}', '').strip()}"), align="J")
+        pdf.multi_cell(0, 5, limpiar_texto_pdf(f"- Largo plazo (1 año o más): {st.session_state.get(f'pl_{dim}', '').strip()}"), align="J")
+    else:
+        pdf.cell(0, 5.5, limpiar_texto_pdf("- Corto plazo (1 a 4 semanas): _________________________________________________"), new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 5.5, limpiar_texto_pdf("- Mediano plazo (2 a 6 meses): _________________________________________________"), new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 5.5, limpiar_texto_pdf("- Largo plazo (1 año o más): ___________________________________________________"), new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2.5)
+
+    # Glosario y Bibliografía de la lección
+    pdf.set_font("Times", "B", 11)
+    pdf.set_text_color(15, 41, 66)
+    pdf.cell(0, 5.5, limpiar_texto_pdf("Glosario de términos principales"), new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Times", "", 9.5)
+    pdf.set_text_color(30, 30, 30)
+    for g in datos["glosario"]:
+        pdf.multi_cell(0, 4.7, limpiar_texto_pdf(f"- {g}"), align="J")
+    pdf.ln(2)
+
+    pdf.set_font("Times", "B", 11)
+    pdf.set_text_color(15, 41, 66)
+    pdf.cell(0, 5.5, limpiar_texto_pdf("Bibliografía de la lección"), new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Times", "", 9.2)
+    pdf.set_text_color(35, 35, 35)
+    for ref in datos["bibliografia"]:
+        pdf.multi_cell(0, 4.6, limpiar_texto_pdf(ref), align="L")
+
+
+def generar_leccion_pdf(dim: str) -> bytes:
+    pdf = LibroPDF(mostrar_pie=True)
+    pdf.set_margins(22, 20, 22)
+    pdf.set_auto_page_break(auto=True, margin=20)
+    pdf.add_page()
+    escribir_contenido_leccion(pdf, dim, contestada=True)
     return bytes(pdf.output())
+def _renderizar_libro_pasada(contestadas: bool, mapa_paginas: dict[str, int]) -> tuple[bytes, dict[str, int]]:
+    pdf = LibroPDF(mostrar_pie=True)
+    pdf.set_margins(22, 20, 22)
+    pdf.set_auto_page_break(auto=True, margin=20)
+
+    # Página 1: Portada
+    pdf.add_page()
+    pdf.set_draw_color(15, 41, 66)
+    pdf.set_line_width(1.2)
+    pdf.rect(14, 14, 187.9, 251.4)
+    pdf.set_draw_color(180, 142, 62)
+    pdf.set_line_width(0.5)
+    pdf.rect(17, 17, 181.9, 245.4)
+
+    pdf.set_y(55)
+    pdf.set_font("Times", "B", 12)
+    pdf.set_text_color(140, 105, 35)
+    pdf.cell(0, 7, limpiar_texto_pdf("OBRA DE ESTUDIO Y AUTOEVALUACIÓN INTEGRAL"), align="C", new_x="LMARGIN", new_y="NEXT")
+
+    pdf.ln(6)
+    pdf.set_font("Times", "B", 24)
+    pdf.set_text_color(15, 41, 66)
+    pdf.multi_cell(0, 12, limpiar_texto_pdf("ENSEÑANZAS BÍBLICAS PARA LA SALUD INTEGRAL"), align="C")
+
+    pdf.ln(4)
+    pdf.set_font("Times", "I", 13)
+    pdf.set_text_color(60, 60, 60)
+    etiqueta_ed = "Edición de Estudio Contestada y Firmada" if contestadas else "Cuaderno de Estudio para Contestar"
+    pdf.cell(0, 8, limpiar_texto_pdf(f"Principios Bíblicos para la Salud Integral · {etiqueta_ed}"), align="C", new_x="LMARGIN", new_y="NEXT")
+
+    pdf.ln(18)
+    pdf.set_draw_color(180, 142, 62)
+    pdf.line(55, pdf.get_y(), 160.9, pdf.get_y())
+    pdf.ln(10)
+
+    pdf.set_font("Times", "B", 14)
+    pdf.set_text_color(15, 41, 66)
+    pdf.cell(0, 8, limpiar_texto_pdf(AUTOR), align="C", new_x="LMARGIN", new_y="NEXT")
+
+    pdf.set_font("Times", "", 11.5)
+    pdf.set_text_color(70, 70, 70)
+    pdf.cell(0, 7, limpiar_texto_pdf("Enfoque filosófico y teológico"), align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 7, limpiar_texto_pdf(f"Fecha de emisión: {date.today()}"), align="C", new_x="LMARGIN", new_y="NEXT")
+
+    # Página 2: Índice temático con números de página
+    pdf.add_page()
+    pdf.set_font("Times", "B", 17)
+    pdf.set_text_color(15, 41, 66)
+    pdf.cell(0, 10, limpiar_texto_pdf("ÍNDICE TEMÁTICO POR DIMENSIONES"), align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(3)
+    pdf.set_draw_color(15, 41, 66)
+    pdf.line(22, pdf.get_y(), 193.9, pdf.get_y())
+    pdf.ln(6)
+
+    pdf.set_font("Times", "B", 10.5)
+    pdf.cell(145, 7, limpiar_texto_pdf("Dimensión y temática"), border="B")
+    pdf.cell(26.9, 7, limpiar_texto_pdf("Página"), border="B", align="R", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2)
+
+    for dim, info in LECCIONES.items():
+        pag_num = mapa_paginas.get(dim, 0)
+        pdf.set_font("Times", "B", 10.5)
+        pdf.set_text_color(15, 41, 66)
+        pdf.cell(145, 6, limpiar_texto_pdf(dim))
+        pdf.set_font("Times", "B", 10.5)
+        pdf.cell(26.9, 6, f"p. {pag_num}", align="R", new_x="LMARGIN", new_y="NEXT")
+
+        pdf.set_font("Times", "I", 9.5)
+        pdf.set_text_color(70, 70, 70)
+        pdf.multi_cell(150, 4.8, limpiar_texto_pdf(info["subtitulo"]), align="L")
+        pdf.ln(2.5)
+
+    # Páginas de las 8 lecciones
+    paginas_reales: dict[str, int] = {}
+    for dim in LECCIONES:
+        pdf.add_page()
+        paginas_reales[dim] = pdf.page_no()
+        escribir_contenido_leccion(pdf, dim, contestada=contestadas)
+
+    return bytes(pdf.output()), paginas_reales
+
+
+def generar_libro_completo_pdf(contestadas: bool) -> bytes:
+    _, mapa = _renderizar_libro_pasada(contestadas=contestadas, mapa_paginas={})
+    pdf_final, _ = _renderizar_libro_pasada(contestadas=contestadas, mapa_paginas=mapa)
+    return pdf_final
+
+
 def generar_qr_png(url: str, tamano_px: int = 512) -> bytes:
     qr = qrcode.QRCode(
         version=2,
@@ -708,14 +894,7 @@ def generar_certificado_bautismo_pdf(
     pdf.set_y(21)
     pdf.set_font("Times", "B", 11)
     pdf.set_text_color(140, 105, 35)
-    pdf.cell(
-        0,
-        6,
-        limpiar_texto_pdf("ENSEÑANZAS BÍBLICAS PARA LA SALUD INTEGRAL · MINISTERIO DE DISCIPULADO"),
-        align="C",
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
+    pdf.cell(0, 6, limpiar_texto_pdf("ENSEÑANZAS BÍBLICAS PARA LA SALUD INTEGRAL · MINISTERIO DE DISCIPULADO"), align="C", new_x="LMARGIN", new_y="NEXT")
 
     pdf.set_font("Times", "B", 26)
     pdf.set_text_color(15, 41, 66)
@@ -723,28 +902,12 @@ def generar_certificado_bautismo_pdf(
 
     pdf.set_font("Times", "I", 12)
     pdf.set_text_color(70, 70, 70)
-    pdf.cell(
-        0,
-        7,
-        limpiar_texto_pdf(
-            "«Por tanto, id, y haced discípulos a todas las naciones, bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo» (Mateo 28:19)"
-        ),
-        align="C",
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
+    pdf.cell(0, 7, limpiar_texto_pdf("«Por tanto, id, y haced discípulos a todas las naciones, bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo» (Mateo 28:19)"), align="C", new_x="LMARGIN", new_y="NEXT")
 
     pdf.ln(5)
     pdf.set_font("Times", "", 13)
     pdf.set_text_color(30, 30, 30)
-    pdf.cell(
-        0,
-        8,
-        limpiar_texto_pdf("Por medio del presente documento se hace constar solemne y públicamente que"),
-        align="C",
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
+    pdf.cell(0, 8, limpiar_texto_pdf("Por medio del presente documento se hace constar solemne y públicamente que"), align="C", new_x="LMARGIN", new_y="NEXT")
 
     pdf.ln(2)
     pdf.set_font("Times", "B", 23)
@@ -812,7 +975,6 @@ def generar_certificado_bautismo_pdf(
     pdf.multi_cell(77, 3.8, limpiar_texto_pdf(f"Verificable en línea mediante QR:\n{APP_URL}"), align="L")
 
     return bytes(pdf.output()), folio
-
 # ==============================================================================
 # INTERFAZ PRINCIPAL DE STREAMLIT
 # ==============================================================================
@@ -820,11 +982,11 @@ st.title("Enseñanzas Bíblicas para la Salud Integral")
 st.caption(f"{AUTOR} | Enfoque filosófico y teológico")
 
 tab_lecciones, tab_bautismo, tab_qr = st.tabs(
-    ["📘 Lecciones y Revisión", "🕊️ Certificado Timbrado", "📲 QR Expansible"]
+    ["📘 Lecciones y Libros PDF", "🕊️ Certificado Timbrado", "📲 QR Expansible"]
 )
 
 # ------------------------------------------------------------------------------
-# PESTAÑA 1: LECCIONES, REVISIÓN DE AVANCE Y DESCARGA PDF POR LECCIÓN
+# PESTAÑA 1: LECCIONES, FIRMA EN TIEMPO REAL Y DESCARGA DE LIBROS COMPLETOS
 # ------------------------------------------------------------------------------
 with tab_lecciones:
     contestadas = []
@@ -836,7 +998,7 @@ with tab_lecciones:
         if ok:
             contestadas.append(dim_nombre)
             estado_txt = "✅ Contestada"
-            detalle_txt = "Lista para descargar en PDF"
+            detalle_txt = "Lista para PDF"
         else:
             faltantes_lista.append(dim_nombre)
             estado_txt = "⏳ Faltante"
@@ -851,36 +1013,61 @@ with tab_lecciones:
         )
 
     with st.expander(
-        f"📊 Revisión de avance: {len(contestadas)} de {len(LECCIONES)} lecciones contestadas",
+        f"📊 Revisión de avance y descarga de libro completo ({len(contestadas)} / {len(LECCIONES)} contestadas)",
         expanded=False,
     ):
         st.progress(len(contestadas) / len(LECCIONES))
         c_rev1, c_rev2 = st.columns(2)
         with c_rev1:
             st.markdown("**Lecciones contestadas:**")
-            if contestadas:
-                for c in contestadas:
-                    st.markdown(f"- ✅ {c}")
-            else:
+            for c in contestadas:
+                st.markdown(f"- ✅ {c}")
+            if not contestadas:
                 st.caption("Aún no has completado ninguna lección.")
         with c_rev2:
             st.markdown("**Lecciones faltantes por contestar:**")
-            if faltantes_lista:
-                for f in faltantes_lista:
-                    st.markdown(f"- ⏳ {f}")
-            else:
+            for f in faltantes_lista:
+                st.markdown(f"- ⏳ {f}")
+            if not faltantes_lista:
                 st.success("¡Has completado las 8 lecciones!")
+
         st.table(filas_revision)
+
+        st.markdown("#### Descargar todas las lecciones (con portada, índice paginado y numeración)")
+        todas_listas = len(contestadas) == len(LECCIONES)
+        col_lib1, col_lib2 = st.columns(2)
+        with col_lib1:
+            st.download_button(
+                "📖 Libro Completo: Lecciones para Contestar (PDF)",
+                data=generar_libro_completo_pdf(contestadas=False),
+                file_name="Libro_Salud_Integral_Para_Contestar.pdf",
+                mime="application/pdf",
+            )
+        with col_lib2:
+            pdf_todas_cont = generar_libro_completo_pdf(contestadas=True) if todas_listas else b""
+            st.download_button(
+                "📕 Libro Completo: Lecciones Contestadas (PDF)",
+                data=pdf_todas_cont,
+                file_name="Libro_Salud_Integral_Contestadas.pdf",
+                mime="application/pdf",
+                disabled=not todas_listas,
+            )
+        if not todas_listas:
+            st.caption("El botón de **Lecciones Contestadas (PDF)** se habilitará al completar y firmar las 8 dimensiones.")
 
     dimension = st.selectbox("Selecciona la dimensión de estudio:", list(LECCIONES.keys()))
     datos = LECCIONES[dimension]
+    pan = datos["panorama"]
 
     st.subheader(dimension)
     st.markdown(f"**{datos['subtitulo']}**")
     st.info(f"**Base bíblica:** {datos['base_biblica']}")
 
     with st.expander("Panorama general de la dimensión", expanded=True):
-        st.write(datos["panorama"])
+        st.markdown(f"**Explicación del tema:** {pan['explicacion']}")
+        st.markdown(f"**Breve historia de su estudio:** {pan['historia']}")
+        st.markdown(f"**Personajes principales que han aportado a la ciencia:** {pan['personajes']}")
+        st.markdown(f"**Últimos hallazgos y tendencias globales:** {pan['hallazgos']}")
 
     st.markdown("### Sección I. Preguntas de aplicación práctica")
     respuestas_abiertas = []
@@ -898,31 +1085,20 @@ with tab_lecciones:
 
     st.divider()
     st.markdown("### Sección II. Diagnóstico de la Salud Integral (Escala Likert 1 a 5)")
-    st.caption(
-        "1 = Totalmente en desacuerdo | 2 = En desacuerdo | 3 = Neutral | 4 = De acuerdo | 5 = Totalmente de acuerdo"
-    )
+    st.caption("1 = Totalmente en desacuerdo | 2 = En desacuerdo | 3 = Neutral | 4 = De acuerdo | 5 = Totalmente de acuerdo")
 
     puntajes = []
     for idx, item in enumerate(datos["likert"], start=1):
-        val = st.slider(
-            f"{idx}. {item}",
-            min_value=1,
-            max_value=5,
-            value=3,
-            key=f"lik_{dimension}_{idx}",
-        )
+        val = st.slider(f"{idx}. {item}", min_value=1, max_value=5, value=3, key=f"lik_{dimension}_{idx}")
         puntajes.append(val)
 
     total_pts = sum(puntajes)
     promedio_pts = total_pts / 10.0
-    if total_pts <= 20:
-        nivel = "Atención urgente"
-    elif total_pts <= 32:
-        nivel = "En formación"
-    elif total_pts <= 42:
-        nivel = "Desarrollo firme"
-    else:
-        nivel = "Mayordomía madura"
+    nivel = (
+        "Atención urgente"
+        if total_pts <= 20
+        else ("En formación" if total_pts <= 32 else ("Desarrollo firme" if total_pts <= 42 else "Mayordomía madura"))
+    )
 
     c1, c2, c3 = st.columns(3)
     c1.metric("Puntaje total", f"{total_pts} / 50")
@@ -941,9 +1117,33 @@ with tab_lecciones:
         "Acepto este compromiso delante de Dios y me dispongo a practicarlo con su ayuda.",
         key=f"acepto_{dimension}",
     )
+
     col_f1, col_f2 = st.columns(2)
-    firma = col_f1.text_input("Nombre y firma personal:", key=f"firma_{dimension}")
+    firma_nombre = col_f1.text_input("Nombre completo del firmante:", key=f"firma_nombre_{dimension}")
     fecha_comp = col_f2.date_input("Fecha:", value=date.today(), key=f"fecha_{dimension}")
+
+    st.markdown("**Recuadro de firma en tiempo real (dibuja tu firma con el dedo o ratón):**")
+    canvas_res = st_canvas(
+        fill_color="rgba(255, 255, 255, 0)",
+        stroke_width=2.5,
+        stroke_color="#0F2942",
+        background_color="#FFFFFF",
+        height=130,
+        width=420,
+        drawing_mode="freedraw",
+        key=f"canvas_{dimension}",
+    )
+    if canvas_res.image_data is not None:
+        img_rgba = Image.fromarray(canvas_res.image_data.astype("uint8"), "RGBA")
+        fondo_blanco = Image.new("RGBA", img_rgba.size, (255, 255, 255, 255))
+        compuesta = Image.alpha_composite(fondo_blanco, img_rgba).convert("RGB")
+        extrema = compuesta.convert("L").getextrema()
+        if extrema[0] < 250:
+            buf_f = io.BytesIO()
+            compuesta.save(buf_f, format="PNG")
+            st.session_state[f"firma_png_{dimension}"] = buf_f.getvalue()
+        else:
+            st.session_state[f"firma_png_{dimension}"] = b""
 
     st.markdown("### Sección IV. Plan de acción")
     plan_corto = st.text_input("Corto plazo (1 a 4 semanas):", key=f"pc_{dimension}")
@@ -954,13 +1154,15 @@ with tab_lecciones:
         for g in datos["glosario"]:
             st.markdown(f"- {g}")
 
+    with st.expander("Bibliografía de la lección"):
+        for ref in datos["bibliografia"]:
+            st.markdown(f"- {ref}")
+
     st.divider()
     leccion_completa, elementos_faltantes, _ = evaluar_estado_leccion(dimension)
 
     if not leccion_completa:
-        st.warning(
-            f"Para habilitar la descarga en PDF de esta lección, completa: **{', '.join(elementos_faltantes)}**."
-        )
+        st.warning(f"Para habilitar la descarga en PDF de esta lección, completa: **{', '.join(elementos_faltantes)}**.")
 
     col_d1, col_d2 = st.columns(2)
     with col_d1:
@@ -972,7 +1174,6 @@ with tab_lecciones:
             mime="application/pdf",
             disabled=not leccion_completa,
         )
-
     with col_d2:
         resumen_json = {
             "autor": AUTOR,
@@ -984,13 +1185,9 @@ with tab_lecciones:
             "respuestas": respuestas_abiertas,
             "compromiso": compromiso,
             "compromiso_aceptado": acepto_compromiso,
-            "firma": firma,
+            "firmante": firma_nombre,
             "fecha": str(fecha_comp),
-            "plan_accion": {
-                "corto": plan_corto,
-                "mediano": plan_mediano,
-                "largo": plan_largo,
-            },
+            "plan_accion": {"corto": plan_corto, "mediano": plan_mediano, "largo": plan_largo},
         }
         st.download_button(
             "Descargar respaldo (JSON)",
@@ -1004,29 +1201,17 @@ with tab_lecciones:
 # ------------------------------------------------------------------------------
 with tab_bautismo:
     st.subheader("Certificado de Bautismo Timbrado")
-    st.write(
-        "Genera el certificado oficial en PDF con sello digital, folio único y código QR de verificación."
-    )
+    st.write("Genera el certificado oficial en PDF con sello digital, folio único y código QR de verificación.")
 
     with st.form("form_certificado"):
-        nombre_cand = st.text_input(
-            "Nombre completo del bautizado(a):", placeholder="Ej. Juan Pérez López"
-        )
+        nombre_cand = st.text_input("Nombre completo del bautizado(a):", placeholder="Ej. Juan Pérez López")
         col_b1, col_b2 = st.columns(2)
         fecha_bau = col_b1.date_input("Fecha de bautismo:", value=date.today())
-        iglesia_bau = col_b2.text_input(
-            "Iglesia o congregación:", placeholder="Ej. Iglesia Central"
-        )
+        iglesia_bau = col_b2.text_input("Iglesia o congregación:", placeholder="Ej. Iglesia Central")
         col_b3, col_b4 = st.columns(2)
-        distrito_bau = col_b3.text_input(
-            "Distrito / Asociación:", placeholder="Ej. Distrito Norte"
-        )
-        ministro_bau = col_b4.text_input(
-            "Ministro oficiante:", placeholder="Ptr. Nombre Apellido"
-        )
-        anciano_bau = st.text_input(
-            "Primer anciano o secretario(a):", placeholder="Nombre completo"
-        )
+        distrito_bau = col_b3.text_input("Distrito / Asociación:", placeholder="Ej. Distrito Norte")
+        ministro_bau = col_b4.text_input("Ministro oficiante:", placeholder="Ptr. Nombre Apellido")
+        anciano_bau = st.text_input("Primer anciano o secretario(a):", placeholder="Nombre completo")
         cita_bau = st.selectbox(
             "Texto bíblico de consagración:",
             [
@@ -1087,4 +1272,3 @@ with tab_qr:
         file_name=f"QR_Salud_En_La_Biblia_{tamano_qr}px.png",
         mime="image/png",
     )
-
