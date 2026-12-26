@@ -600,30 +600,51 @@ def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
     datos = LECCIONES[dim]
     pan = datos["panorama"]
 
+    def bloque_texto(texto: str, h: float = 5.0, align: str = "J"):
+        pdf.set_x(pdf.l_margin)
+        pdf.multi_cell(
+            pdf.epw,
+            h,
+            limpiar_texto_pdf(texto),
+            align=align,
+            new_x="LMARGIN",
+            new_y="NEXT",
+        )
+
+    def linea_simple(texto: str, h: float = 5.5, align: str = "L"):
+        pdf.set_x(pdf.l_margin)
+        pdf.cell(
+            pdf.epw,
+            h,
+            limpiar_texto_pdf(texto),
+            align=align,
+            new_x="LMARGIN",
+            new_y="NEXT",
+        )
+
     pdf.set_font("Times", "B", 10)
     pdf.set_text_color(140, 105, 35)
-    pdf.cell(0, 5, limpiar_texto_pdf("ENSEÑANZAS BÍBLICAS PARA LA SALUD INTEGRAL"), align="C", new_x="LMARGIN", new_y="NEXT")
+    linea_simple("ENSEÑANZAS BÍBLICAS PARA LA SALUD INTEGRAL", h=5, align="C")
 
     pdf.set_font("Times", "B", 15.5)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(0, 8.5, limpiar_texto_pdf(dim), align="C", new_x="LMARGIN", new_y="NEXT")
+    linea_simple(dim, h=8.5, align="C")
 
     pdf.set_font("Times", "I", 10.5)
     pdf.set_text_color(60, 60, 60)
-    pdf.cell(0, 5.5, limpiar_texto_pdf(datos["subtitulo"]), align="C", new_x="LMARGIN", new_y="NEXT")
+    linea_simple(datos["subtitulo"], h=5.5, align="C")
 
     pdf.set_font("Times", "", 9.5)
-    pdf.cell(0, 5, limpiar_texto_pdf(f"{AUTOR} | Base bíblica: {datos['base_biblica']}"), align="C", new_x="LMARGIN", new_y="NEXT")
+    linea_simple(f"{AUTOR} | Base bíblica: {datos['base_biblica']}", h=5, align="C")
     pdf.ln(2.5)
     pdf.set_draw_color(15, 41, 66)
-    pdf.line(22, pdf.get_y(), 193.9, pdf.get_y())
+    pdf.line(pdf.l_margin, pdf.get_y(), pdf.w - pdf.r_margin, pdf.get_y())
     pdf.ln(3.5)
 
     # Panorama general en 4 subapartados
-    pdf.set_x(pdf.l_margin)
     pdf.set_font("Times", "B", 11.5)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(pdf.epw, 6, "Panorama general", new_x="LMARGIN", new_y="NEXT")
+    linea_simple("Panorama general", h=6)
     pdf.set_font("Times", "", 10)
     pdf.set_text_color(25, 25, 25)
     subpan = [
@@ -633,52 +654,50 @@ def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
         ("Últimos hallazgos y tendencias globales: ", pan["hallazgos"]),
     ]
     for etiqueta, texto in subpan:
-        pdf.set_x(pdf.l_margin)
-        pdf.multi_cell(pdf.epw, 5, limpiar_texto_pdf(f"- {etiqueta}{texto}"), align="J")
+        bloque_texto(f"- {etiqueta}{texto}", h=5, align="J")
     pdf.ln(2.5)
-
 
     # Sección I
     pdf.set_font("Times", "B", 11.5)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(0, 6, limpiar_texto_pdf("Sección I. Preguntas de aplicación práctica"), new_x="LMARGIN", new_y="NEXT")
+    linea_simple("Sección I. Preguntas de aplicación práctica", h=6)
     pdf.ln(1)
 
     for idx, (preg, cita, orientacion) in enumerate(datos["preguntas"], start=1):
         pdf.set_font("Times", "B", 10.2)
         pdf.set_text_color(20, 20, 20)
-        pdf.multi_cell(0, 5, limpiar_texto_pdf(f"{idx}. {preg}"), align="J")
+        bloque_texto(f"{idx}. {preg}", h=5, align="J")
 
         if contestada:
             resp = st.session_state.get(f"resp_{dim}_{idx}", "").strip()
             pdf.set_font("Times", "", 10.2)
             pdf.set_text_color(15, 41, 66)
-            pdf.multi_cell(0, 5, limpiar_texto_pdf(f"Respuesta: {resp}"), align="J")
+            bloque_texto(f"Respuesta: {resp}", h=5, align="J")
         else:
             pdf.set_font("Times", "", 10)
             pdf.set_text_color(70, 70, 70)
-            pdf.cell(0, 5.5, "Respuesta: ___________________________________________________________________", new_x="LMARGIN", new_y="NEXT")
-            pdf.cell(0, 5.5, "______________________________________________________________________________", new_x="LMARGIN", new_y="NEXT")
-            pdf.cell(0, 5.5, "______________________________________________________________________________", new_x="LMARGIN", new_y="NEXT")
+            linea_simple("Respuesta: ___________________________________________________________________", h=5.5)
+            linea_simple("______________________________________________________________________________", h=5.5)
+            linea_simple("______________________________________________________________________________", h=5.5)
 
         pdf.set_font("Times", "I", 9.5)
         pdf.set_text_color(65, 65, 65)
-        pdf.multi_cell(0, 4.7, limpiar_texto_pdf(f"Cita bíblica: {cita}"), align="J")
+        bloque_texto(f"Cita bíblica: {cita}", h=4.7, align="J")
         pdf.set_font("Times", "", 9.2)
-        pdf.multi_cell(0, 4.6, limpiar_texto_pdf(f"Orientación práctica: {orientacion}"), align="J")
+        bloque_texto(f"Orientación práctica: {orientacion}", h=4.6, align="J")
         pdf.ln(2)
 
     # Sección II
     pdf.set_font("Times", "B", 11.5)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(0, 6, limpiar_texto_pdf("Sección II. Diagnóstico de la Salud Integral (Escala Likert 1 a 5)"), new_x="LMARGIN", new_y="NEXT")
+    linea_simple("Sección II. Diagnóstico de la Salud Integral (Escala Likert 1 a 5)", h=6)
     pdf.set_font("Times", "", 9.8)
     pdf.set_text_color(25, 25, 25)
 
     puntajes = [st.session_state.get(f"lik_{dim}_{i}", 3) for i in range(1, 11)]
     for idx, (item, pts) in enumerate(zip(datos["likert"], puntajes), start=1):
         marca = f"[{pts} / 5 pts]" if contestada else "[ 1 ]  [ 2 ]  [ 3 ]  [ 4 ]  [ 5 ]"
-        pdf.multi_cell(0, 4.8, limpiar_texto_pdf(f"{idx}. {item}  {marca}"), align="L")
+        bloque_texto(f"{idx}. {item}  {marca}", h=4.8, align="L")
 
     pdf.ln(1.5)
     pdf.set_font("Times", "B", 10)
@@ -686,16 +705,20 @@ def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
     if contestada:
         total_pts = sum(puntajes)
         prom = total_pts / 10.0
-        nivel = "Atención urgente" if total_pts <= 20 else ("En formación" if total_pts <= 32 else ("Desarrollo firme" if total_pts <= 42 else "Mayordomía madura"))
-        pdf.cell(0, 5.5, limpiar_texto_pdf(f"Resultado: {total_pts} / 50 puntos | Promedio: {prom:.1f} / 5.0 | Nivel: {nivel}"), new_x="LMARGIN", new_y="NEXT")
+        nivel = (
+            "Atención urgente"
+            if total_pts <= 20
+            else ("En formación" if total_pts <= 32 else ("Desarrollo firme" if total_pts <= 42 else "Mayordomía madura"))
+        )
+        linea_simple(f"Resultado: {total_pts} / 50 puntos | Promedio: {prom:.1f} / 5.0 | Nivel: {nivel}", h=5.5)
     else:
-        pdf.cell(0, 5.5, limpiar_texto_pdf("Puntaje obtenido: ____ / 50 | Promedio: ____ / 5.0 (10-20 Urgente | 21-32 Formación | 33-42 Firme | 43-50 Madura)"), new_x="LMARGIN", new_y="NEXT")
+        linea_simple("Puntaje obtenido: ____ / 50 | Promedio: ____ / 5.0 (10-20 Urgente | 21-32 Formación | 33-42 Firme | 43-50 Madura)", h=5.5)
     pdf.ln(2.5)
 
     # Sección III
     pdf.set_font("Times", "B", 11.5)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(0, 6, limpiar_texto_pdf("Sección III. Mi compromiso personal y con Dios"), new_x="LMARGIN", new_y="NEXT")
+    linea_simple("Sección III. Mi compromiso personal y con Dios", h=6)
     pdf.set_font("Times", "", 10)
     pdf.set_text_color(25, 25, 25)
 
@@ -703,56 +726,56 @@ def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
         compromiso = st.session_state.get(f"comp_{dim}", "").strip()
         firma_nombre = st.session_state.get(f"firma_nombre_{dim}", "").strip()
         fecha_comp = str(st.session_state.get(f"fecha_{dim}", date.today()))
-        pdf.multi_cell(0, 5.2, limpiar_texto_pdf(compromiso), align="J")
+        bloque_texto(compromiso, h=5.2, align="J")
         pdf.ln(2)
         firma_bytes = extraer_firma_png(dim)
         if firma_bytes:
             if pdf.get_y() > 235:
                 pdf.add_page()
             y_img = pdf.get_y()
-            pdf.image(io.BytesIO(firma_bytes), x=25, y=y_img, w=58, h=18)
+            pdf.image(io.BytesIO(firma_bytes), x=pdf.l_margin + 3, y=y_img, w=58, h=18)
             pdf.set_y(y_img + 19)
         pdf.set_font("Times", "B", 10)
-        pdf.cell(0, 5.5, limpiar_texto_pdf(f"Firmado por: {firma_nombre}   |   Fecha: {fecha_comp}"), new_x="LMARGIN", new_y="NEXT")
+        linea_simple(f"Firmado por: {firma_nombre}   |   Fecha: {fecha_comp}", h=5.5)
     else:
-        pdf.multi_cell(0, 5.2, limpiar_texto_pdf(f"{datos['compromiso_base']} ___________________________________________________________"), align="J")
+        bloque_texto(f"{datos['compromiso_base']} ___________________________________________________________", h=5.2, align="J")
         pdf.ln(8)
-        pdf.cell(0, 5.5, limpiar_texto_pdf("Firma personal: ____________________________________   Fecha: __________________"), new_x="LMARGIN", new_y="NEXT")
+        linea_simple("Firma personal: ____________________________________   Fecha: __________________", h=5.5)
     pdf.ln(2.5)
 
     # Sección IV
     pdf.set_font("Times", "B", 11.5)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(0, 6, limpiar_texto_pdf("Sección IV. Plan de acción"), new_x="LMARGIN", new_y="NEXT")
+    linea_simple("Sección IV. Plan de acción", h=6)
     pdf.set_font("Times", "", 10)
     pdf.set_text_color(25, 25, 25)
     if contestada:
-        pdf.multi_cell(0, 5, limpiar_texto_pdf(f"- Corto plazo (1 a 4 semanas): {st.session_state.get(f'pc_{dim}', '').strip()}"), align="J")
-        pdf.multi_cell(0, 5, limpiar_texto_pdf(f"- Mediano plazo (2 a 6 meses): {st.session_state.get(f'pm_{dim}', '').strip()}"), align="J")
-        pdf.multi_cell(0, 5, limpiar_texto_pdf(f"- Largo plazo (1 año o más): {st.session_state.get(f'pl_{dim}', '').strip()}"), align="J")
+        bloque_texto(f"- Corto plazo (1 a 4 semanas): {st.session_state.get(f'pc_{dim}', '').strip()}", h=5, align="J")
+        bloque_texto(f"- Mediano plazo (2 a 6 meses): {st.session_state.get(f'pm_{dim}', '').strip()}", h=5, align="J")
+        bloque_texto(f"- Largo plazo (1 año o más): {st.session_state.get(f'pl_{dim}', '').strip()}", h=5, align="J")
     else:
-        pdf.cell(0, 5.5, limpiar_texto_pdf("- Corto plazo (1 a 4 semanas): _________________________________________________"), new_x="LMARGIN", new_y="NEXT")
-        pdf.cell(0, 5.5, limpiar_texto_pdf("- Mediano plazo (2 a 6 meses): _________________________________________________"), new_x="LMARGIN", new_y="NEXT")
-        pdf.cell(0, 5.5, limpiar_texto_pdf("- Largo plazo (1 año o más): ___________________________________________________"), new_x="LMARGIN", new_y="NEXT")
+        linea_simple("- Corto plazo (1 a 4 semanas): _________________________________________________", h=5.5)
+        linea_simple("- Mediano plazo (2 a 6 meses): _________________________________________________", h=5.5)
+        linea_simple("- Largo plazo (1 año o más): ___________________________________________________", h=5.5)
     pdf.ln(2.5)
 
     # Glosario y Bibliografía de la lección
     pdf.set_font("Times", "B", 11)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(0, 5.5, limpiar_texto_pdf("Glosario de términos principales"), new_x="LMARGIN", new_y="NEXT")
+    linea_simple("Glosario de términos principales", h=5.5)
     pdf.set_font("Times", "", 9.5)
     pdf.set_text_color(30, 30, 30)
     for g in datos["glosario"]:
-        pdf.multi_cell(0, 4.7, limpiar_texto_pdf(f"- {g}"), align="J")
+        bloque_texto(f"- {g}", h=4.7, align="J")
     pdf.ln(2)
 
     pdf.set_font("Times", "B", 11)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(0, 5.5, limpiar_texto_pdf("Bibliografía de la lección"), new_x="LMARGIN", new_y="NEXT")
+    linea_simple("Bibliografía de la lección", h=5.5)
     pdf.set_font("Times", "", 9.2)
     pdf.set_text_color(35, 35, 35)
     for ref in datos["bibliografia"]:
-        pdf.multi_cell(0, 4.6, limpiar_texto_pdf(ref), align="L")
+        bloque_texto(ref, h=4.6, align="L")
 
 
 def generar_leccion_pdf(dim: str) -> bytes:
