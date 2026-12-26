@@ -1106,34 +1106,10 @@ else:
     )
     tab_bautismo = None
 
-
 # ------------------------------------------------------------------------------
 # PESTAÑA 1: LECCIONES, FIRMA EN TIEMPO REAL Y DESCARGA DE LIBROS COMPLETOS
 # ------------------------------------------------------------------------------
 with tab_lecciones:
-    contestadas = []
-    faltantes_lista = []
-    filas_revision = []
-
-    for dim_nombre in LECCIONES:
-        ok, pend, pts_dim = evaluar_estado_leccion(dim_nombre)
-        if ok:
-            contestadas.append(dim_nombre)
-            estado_txt = "✅ Contestada"
-            detalle_txt = "Lista para PDF"
-        else:
-            faltantes_lista.append(dim_nombre)
-            estado_txt = "⏳ Faltante"
-            detalle_txt = f"Falta: {', '.join(pend[:3])}{'...' if len(pend) > 3 else ''}"
-        filas_revision.append(
-            {
-                "Lección": dim_nombre,
-                "Estado": estado_txt,
-                "Diagnóstico": f"{pts_dim} / 50 pts",
-                "Detalle": detalle_txt,
-            }
-        )
-
     with st.expander(
         f"📊 Revisión de avance y descarga de libro completo ({len(contestadas)} / {len(LECCIONES)} contestadas)",
         expanded=False,
@@ -1151,12 +1127,11 @@ with tab_lecciones:
             for f in faltantes_lista:
                 st.markdown(f"- ⏳ {f}")
             if not faltantes_lista:
-                st.success("¡Has completado las 8 lecciones!")
+                st.success("¡Has completado las 8 lecciones! Ya tienes disponible tu Certificado Timbrado.")
 
         st.table(filas_revision)
 
         st.markdown("#### Descargar todas las lecciones (con portada, índice paginado y numeración)")
-        todas_listas = len(contestadas) == len(LECCIONES)
         col_lib1, col_lib2 = st.columns(2)
         with col_lib1:
             st.download_button(
@@ -1175,7 +1150,7 @@ with tab_lecciones:
                 disabled=not todas_listas,
             )
         if not todas_listas:
-            st.caption("El botón de **Lecciones Contestadas (PDF)** se habilitará al completar y firmar las 8 dimensiones.")
+            st.caption("El botón de **Lecciones Contestadas (PDF)** y el **Certificado Timbrado** se habilitarán al completar y firmar las 8 dimensiones.")
 
     dimension = st.selectbox("Selecciona la dimensión de estudio:", list(LECCIONES.keys()))
     datos = LECCIONES[dimension]
@@ -1249,7 +1224,7 @@ with tab_lecciones:
     if firma_key not in st.session_state:
         st.session_state[firma_key] = b""
 
-    html_firma = f"""
+    html_firma = """
     <div style="font-family: sans-serif; border: 1.5px solid #0F2942; border-radius: 8px; padding: 10px; background: #F8FAFC; max-width: 440px;">
       <canvas id="pad" width="410" height="130" style="background: #FFFFFF; border: 1px dashed #94A3B8; border-radius: 4px; touch-action: none; width: 100%; cursor: crosshair;"></canvas>
       <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px;">
@@ -1268,43 +1243,43 @@ with tab_lecciones:
       ctx.lineCap = "round";
       let dibujando = false, tieneTrazo = false;
 
-      function pos(e) {{
+      function pos(e) {
         const r = canvas.getBoundingClientRect();
         const t = e.touches ? e.touches[0] : e;
-        return {{
+        return {
           x: (t.clientX - r.left) * (canvas.width / r.width),
           y: (t.clientY - r.top) * (canvas.height / r.height)
-        }};
-      }}
-      function iniciar(e) {{ dibujando = true; tieneTrazo = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); }}
-      function mover(e) {{ if (!dibujando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); }}
-      function terminar() {{ dibujando = false; }}
+        };
+      }
+      function iniciar(e) { dibujando = true; tieneTrazo = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); }
+      function mover(e) { if (!dibujando) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); }
+      function terminar() { dibujando = false; }
 
       canvas.addEventListener("mousedown", iniciar);
       canvas.addEventListener("mousemove", mover);
       window.addEventListener("mouseup", terminar);
-      canvas.addEventListener("touchstart", iniciar, {{ passive: false }});
-      canvas.addEventListener("touchmove", mover, {{ passive: false }});
+      canvas.addEventListener("touchstart", iniciar, { passive: false });
+      canvas.addEventListener("touchmove", mover, { passive: false });
       canvas.addEventListener("touchend", terminar);
 
-      function limpiar() {{
+      function limpiar() {
         ctx.fillStyle = "#FFFFFF";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         tieneTrazo = false;
         document.getElementById("msg").innerText = "Lienzo limpio.";
-      }}
-      function copiarFirma() {{
-        if (!tieneTrazo) {{
+      }
+      function copiarFirma() {
+        if (!tieneTrazo) {
           document.getElementById("msg").innerText = "Por favor traza tu firma antes de confirmar.";
           return;
-        }}
+        }
         const b64 = canvas.toDataURL("image/png");
-        navigator.clipboard.writeText(b64).then(() => {{
-          document.getElementById("msg").innerText = "Firma lista. Pégala abajo en 'Código de firma' o usa firma rápida.";
-        }}).catch(() => {{
+        navigator.clipboard.writeText(b64).then(() => {
+          document.getElementById("msg").innerText = "Firma lista. Pégala abajo o usa la firma caligráfica automática.";
+        }).catch(() => {
           document.getElementById("msg").innerText = "Firma trazada.";
-        }});
-      }}
+        });
+      }
     </script>
     """
     st.iframe(html_firma, height=205)
@@ -1343,8 +1318,6 @@ with tab_lecciones:
 
     if st.session_state[firma_key]:
         st.image(st.session_state[firma_key], caption="Vista previa de firma que irá en el PDF", width=260)
-
-
 
     st.markdown("### Sección IV. Plan de acción")
     plan_corto = st.text_input("Corto plazo (1 a 4 semanas):", key=f"pc_{dimension}")
@@ -1398,51 +1371,52 @@ with tab_lecciones:
         )
 
 # ------------------------------------------------------------------------------
-# PESTAÑA 2: CERTIFICADO DE BAUTISMO TIMBRADO (PDF)
+# PESTAÑA 2: CERTIFICADO DE BAUTISMO TIMBRADO (VISIBLE SOLO AL COMPLETAR LAS 8)
 # ------------------------------------------------------------------------------
-with tab_bautismo:
-    st.subheader("Certificado de Bautismo Timbrado")
-    st.write("Genera el certificado oficial en PDF con sello digital, folio único y código QR de verificación.")
+if tab_bautismo is not None:
+    with tab_bautismo:
+        st.subheader("Certificado de Bautismo Timbrado")
+        st.write("¡Felicidades por completar las 8 dimensiones! Genera tu certificado oficial en PDF con sello digital y folio único.")
 
-    with st.form("form_certificado"):
-        nombre_cand = st.text_input("Nombre completo del bautizado(a):", placeholder="Ej. Juan Pérez López")
-        col_b1, col_b2 = st.columns(2)
-        fecha_bau = col_b1.date_input("Fecha de bautismo:", value=date.today())
-        iglesia_bau = col_b2.text_input("Iglesia o congregación:", placeholder="Ej. Iglesia Central")
-        col_b3, col_b4 = st.columns(2)
-        distrito_bau = col_b3.text_input("Distrito / Asociación:", placeholder="Ej. Distrito Norte")
-        ministro_bau = col_b4.text_input("Ministro oficiante:", placeholder="Ptr. Nombre Apellido")
-        anciano_bau = st.text_input("Primer anciano o secretario(a):", placeholder="Nombre completo")
-        cita_bau = st.selectbox(
-            "Texto bíblico de consagración:",
-            [
-                "«Porque somos sepultados juntamente con él para muerte por el bautismo, a fin de que como Cristo resucitó de los muertos por la gloria del Padre, así también nosotros andemos en vida nueva» (Romanos 6:4, RV1960).",
-                "«Ahora, pues, ¿por qué te detienes? Levántate y bautízate, y lava tus pecados, invocando su nombre» (Hechos 22:16, RV1960).",
-                "«El que creyere y fuere bautizado, será salvo» (Marcos 16:16, RV1960).",
-            ],
-        )
-        generar_btn = st.form_submit_button("Generar Certificado Timbrado")
+        with st.form("form_certificado"):
+            nombre_cand = st.text_input("Nombre completo del bautizado(a):", placeholder="Ej. Juan Pérez López")
+            col_b1, col_b2 = st.columns(2)
+            fecha_bau = col_b1.date_input("Fecha de bautismo:", value=date.today())
+            iglesia_bau = col_b2.text_input("Iglesia o congregación:", placeholder="Ej. Iglesia Central")
+            col_b3, col_b4 = st.columns(2)
+            distrito_bau = col_b3.text_input("Distrito / Asociación:", placeholder="Ej. Distrito Norte")
+            ministro_bau = col_b4.text_input("Ministro oficiante:", placeholder="Ptr. Nombre Apellido")
+            anciano_bau = st.text_input("Primer anciano o secretario(a):", placeholder="Nombre completo")
+            cita_bau = st.selectbox(
+                "Texto bíblico de consagración:",
+                [
+                    "«Porque somos sepultados juntamente con él para muerte por el bautismo, a fin de que como Cristo resucitó de los muertos por la gloria del Padre, así también nosotros andemos en vida nueva» (Romanos 6:4, RV1960).",
+                    "«Ahora, pues, ¿por qué te detienes? Levántate y bautízate, y lava tus pecados, invocando su nombre» (Hechos 22:16, RV1960).",
+                    "«El que creyere y fuere bautizado, será salvo» (Marcos 16:16, RV1960).",
+                ],
+            )
+            generar_btn = st.form_submit_button("Generar Certificado Timbrado")
 
-    if generar_btn:
-        if not nombre_cand.strip():
-            st.error("Por favor escribe el nombre completo del candidato(a).")
-        else:
-            pdf_bytes, folio_gen = generar_certificado_bautismo_pdf(
-                nombre_candidato=nombre_cand.strip(),
-                fecha_bautismo=str(fecha_bau),
-                iglesia=iglesia_bau.strip() or "Congregación Local",
-                distrito=distrito_bau.strip() or "Distrito Misionero",
-                ministro=ministro_bau.strip() or "Ministro Oficiante",
-                anciano=anciano_bau.strip() or "Secretaría de Iglesia",
-                cita_elegida=cita_bau,
-            )
-            st.success(f"Certificado timbrado emitido con folio **{folio_gen}**.")
-            st.download_button(
-                "⬇️ Descargar Certificado de Bautismo Timbrado (PDF)",
-                data=pdf_bytes,
-                file_name=f"Certificado_Bautismo_{nombre_cand.strip().replace(' ', '_')}.pdf",
-                mime="application/pdf",
-            )
+        if generar_btn:
+            if not nombre_cand.strip():
+                st.error("Por favor escribe el nombre completo del candidato(a).")
+            else:
+                pdf_bytes, folio_gen = generar_certificado_bautismo_pdf(
+                    nombre_candidato=nombre_cand.strip(),
+                    fecha_bautismo=str(fecha_bau),
+                    iglesia=iglesia_bau.strip() or "Congregación Local",
+                    distrito=distrito_bau.strip() or "Distrito Misionero",
+                    ministro=ministro_bau.strip() or "Ministro Oficiante",
+                    anciano=anciano_bau.strip() or "Secretaría de Iglesia",
+                    cita_elegida=cita_bau,
+                )
+                st.success(f"Certificado timbrado emitido con folio **{folio_gen}**.")
+                st.download_button(
+                    "⬇️ Descargar Certificado de Bautismo Timbrado (PDF)",
+                    data=pdf_bytes,
+                    file_name=f"Certificado_Bautismo_{nombre_cand.strip().replace(' ', '_')}.pdf",
+                    mime="application/pdf",
+                )
 
 # ------------------------------------------------------------------------------
 # PESTAÑA 3: QR EXPANSIBLE Y DESCARGABLE
@@ -1478,36 +1452,3 @@ with tab_qr:
         file_name=f"QR_Salud_En_La_Biblia_{tamano_qr}px.png",
         mime="image/png",
     )
-
-    st.divider()
-    st.subheader("Logo Oficial, Favicon e Íconos para Android / PWA Builder")
-    st.write("Descarga estos tres archivos y súbelos a la raíz de tu repositorio en GitHub:")
-
-    logo_512 = generar_logo_png(512)
-    logo_192 = generar_logo_png(192)
-    logo_64 = generar_logo_png(64)
-
-    st.image(logo_192, caption="Vista previa del Logo Oficial (Cruz y Biblia abierta)", width=150)
-
-    col_i1, col_i2, col_i3 = st.columns(3)
-    with col_i1:
-        st.download_button(
-            "⬇️ favicon.png (64x64)",
-            data=logo_64,
-            file_name="favicon.png",
-            mime="image/png",
-        )
-    with col_i2:
-        st.download_button(
-            "⬇️ icon-192.png (192x192)",
-            data=logo_192,
-            file_name="icon-192.png",
-            mime="image/png",
-        )
-    with col_i3:
-        st.download_button(
-            "⬇️ icon-512.png (512x512)",
-            data=logo_512,
-            file_name="icon-512.png",
-            mime="image/png",
-        )
