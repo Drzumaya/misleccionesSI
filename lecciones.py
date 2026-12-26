@@ -620,9 +620,10 @@ def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
     pdf.ln(3.5)
 
     # Panorama general en 4 subapartados
+    pdf.set_x(pdf.l_margin)
     pdf.set_font("Times", "B", 11.5)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(0, 6, "Panorama general", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(pdf.epw, 6, "Panorama general", new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Times", "", 10)
     pdf.set_text_color(25, 25, 25)
     subpan = [
@@ -632,8 +633,10 @@ def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
         ("Últimos hallazgos y tendencias globales: ", pan["hallazgos"]),
     ]
     for etiqueta, texto in subpan:
-        pdf.multi_cell(0, 5, limpiar_texto_pdf(f"- {etiqueta}{texto}"), align="J")
+        pdf.set_x(pdf.l_margin)
+        pdf.multi_cell(pdf.epw, 5, limpiar_texto_pdf(f"- {etiqueta}{texto}"), align="J")
     pdf.ln(2.5)
+
 
     # Sección I
     pdf.set_font("Times", "B", 11.5)
@@ -820,12 +823,13 @@ def _renderizar_libro_pasada(contestadas: bool, mapa_paginas: dict[str, int]) ->
 
     for dim, info in LECCIONES.items():
         pag_num = mapa_paginas.get(dim, 0)
+        pdf.set_x(pdf.l_margin)
         pdf.set_font("Times", "B", 10.5)
         pdf.set_text_color(15, 41, 66)
         pdf.cell(145, 6, limpiar_texto_pdf(dim))
-        pdf.set_font("Times", "B", 10.5)
         pdf.cell(26.9, 6, f"p. {pag_num}", align="R", new_x="LMARGIN", new_y="NEXT")
 
+        pdf.set_x(pdf.l_margin)
         pdf.set_font("Times", "I", 9.5)
         pdf.set_text_color(70, 70, 70)
         pdf.multi_cell(150, 4.8, limpiar_texto_pdf(info["subtitulo"]), align="L")
