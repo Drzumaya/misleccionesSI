@@ -15,7 +15,7 @@ st.set_page_config(
     layout="centered",
 )
 
-APP_URL = "https://streamlit.app"
+APP_URL = "https://saludenlabiblia.streamlit.app"
 AUTOR = "Prof. Jacob Zumaya Prianti"
 
 LECCIONES = {
@@ -1355,8 +1355,13 @@ with tab_bautismo:
 # ------------------------------------------------------------------------------
 with tab_qr:
     st.subheader("Código QR Expansible de la Aplicación")
+    url_qr = st.text_input(
+        "Enlace de destino del QR:",
+        value=APP_URL,
+        help="Verifica que coincida con la dirección exacta de tu app en Streamlit o GitHub Pages.",
+    )
     st.write(
-        f"Escanea o descarga el código QR oficial de **{APP_URL}** para proyectar en el templo, imprimir en boletines o compartir por WhatsApp."
+        f"Escanea o descarga el código QR oficial de **{url_qr}** para proyectar en el templo, imprimir en boletines o compartir por WhatsApp."
     )
 
     tamano_qr = st.slider(
@@ -1366,11 +1371,11 @@ with tab_qr:
         value=500,
         step=50,
     )
-    qr_png = generar_qr_png(APP_URL, tamano_px=tamano_qr)
+    qr_png = generar_qr_png(url_qr.strip() or APP_URL, tamano_px=tamano_qr)
 
     st.image(
         qr_png,
-        caption=f"QR Oficial ({tamano_qr}x{tamano_qr} px) — {APP_URL}",
+        caption=f"QR Oficial ({tamano_qr}x{tamano_qr} px) — {url_qr}",
         width=min(tamano_qr, 650),
     )
     st.download_button(
@@ -1379,3 +1384,4 @@ with tab_qr:
         file_name=f"QR_Salud_En_La_Biblia_{tamano_qr}px.png",
         mime="image/png",
     )
+
