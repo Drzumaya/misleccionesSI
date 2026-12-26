@@ -7,7 +7,6 @@ from PIL import Image
 import qrcode
 import streamlit as st
 import base64
-import streamlit.components.v1 as components
 
 
 st.set_page_config(
@@ -1214,7 +1213,7 @@ with tab_lecciones:
       }}
     </script>
     """
-    components.html(html_firma, height=205)
+st.iframe(html_firma, height=205)
 
     col_sig1, col_sig2 = st.columns([2, 1])
     with col_sig1:
