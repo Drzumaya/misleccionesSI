@@ -1,8 +1,5 @@
-const CACHE_NAME = "saludenlabiblia-v8";
+const CACHE_NAME = "saludenlabiblia-v9";
 const ASSETS = [
-  "./",
-  "./index.html",
-  "./config.json",
   "./manifest.json",
   "./favicon.png",
   "./icon-192.png",
@@ -19,11 +16,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
+      Promise.all(keys.map((key) => caches.delete(key)))
     )
   );
   self.clients.claim();
@@ -31,7 +24,5 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
-  );
+  event.respondWith(fetch(event.request));
 });
