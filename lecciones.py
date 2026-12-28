@@ -37,7 +37,7 @@ st.markdown(
 
 
 
-APP_URL = "https://saludenlabiblia.streamlit.app"
+APP_URL = "https://drzumaya.github.io/misleccionesSI/"
 AUTOR = "Prof. Jacob Zumaya Prianti"
 
 LECCIONES = {
