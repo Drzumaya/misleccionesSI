@@ -1429,47 +1429,66 @@ if tab_bautismo is not None:
                 )
 
 # ------------------------------------------------------------------------------
-# PESTAÑA 3: QR EXPANSIBLE Y DESCARGABLE
+# PESTAÑA 3: QR EXPANSIBLES Y DESCARGABLES (NAVEGADOR Y DESCARGA APK)
 # ------------------------------------------------------------------------------
 with tab_qr:
-    st.subheader("Código QR Expansible de la Aplicación")
-    url_qr = st.text_input(
-        "Enlace de destino del QR:",
-        value=APP_URL,
-        help="Se carga automáticamente desde los Secrets de la aplicación.",
+    st.subheader("Códigos QR Expansible de la Aplicación")
+    st.write(
+        "Escanea con la cámara de tu teléfono o descarga los códigos QR en alta resolución para proyectar en el templo o compartir."
     )
 
-    destino_qr = url_qr.strip() or APP_URL
-    if destino_qr:
-        st.write(
-            f"Escanea o descarga el código QR oficial de **{destino_qr}** para proyectar en el templo, imprimir en boletines o compartir por WhatsApp."
-        )
+    tamano_qr = st.slider(
+        "Expandir tamaño de los códigos QR (píxeles):",
+        min_value=250,
+        max_value=1200,
+        value=450,
+        step=50,
+    )
 
-        tamano_qr = st.slider(
-            "Expandir tamaño del QR (píxeles):",
-            min_value=250,
-            max_value=1200,
-            value=500,
-            step=50,
-        )
-        qr_png = generar_qr_png(destino_qr, tamano_px=tamano_qr)
+    col_qr1, col_qr2 = st.columns(2)
 
-        st.image(
-            qr_png,
-            caption=f"QR Oficial ({tamano_qr}x{tamano_qr} px) — {destino_qr}",
-            width=min(tamano_qr, 650),
-        )
-        st.download_button(
-            f"⬇️ Descargar QR en PNG ({tamano_qr}x{tamano_qr} px)",
-            data=qr_png,
-            file_name=f"QR_Salud_En_La_Biblia_{tamano_qr}px.png",
-            mime="image/png",
-        )
-    else:
-        st.info("Configura `app_url` en los Secrets de Streamlit para generar el código QR.")
+    # Columna 1: QR para abrir la app en el navegador
+    with col_qr1:
+        st.markdown("#### 🌐 Abrir en Navegador")
+        if APP_URL:
+            qr_web_png = generar_qr_png(APP_URL, tamano_px=tamano_qr)
+            st.image(
+                qr_web_png,
+                caption=f"App Web ({tamano_qr}x{tamano_qr} px)",
+                width=min(tamano_qr, 340),
+            )
+            st.download_button(
+                f"⬇️ Descargar QR Web ({tamano_qr} px)",
+                data=qr_web_png,
+                file_name=f"QR_Web_Salud_Biblia_{tamano_qr}px.png",
+                mime="image/png",
+                key="dl_qr_web",
+            )
+        else:
+            st.info("Configura `app_url` en Secrets.")
 
-    if APK_URL:
-        st.divider()
-        st.subheader("📲 Descargar Aplicación para Android (SaBi.apk)")
-        st.write("Instala directamente la aplicación oficial en tu teléfono Android:")
-        st.link_button("⬇️ Descargar SaBi.apk para Android", url=APK_URL, type="primary")
+    # Columna 2: QR directo para descargar SaBi.apk en Android
+    with col_qr2:
+        st.markdown("#### 🤖 Descargar SaBi.apk (Android)")
+        if APK_URL:
+            qr_apk_png = generar_qr_png(APK_URL, tamano_px=tamano_qr)
+            st.image(
+                qr_apk_png,
+                caption=f"Instalador Android ({tamano_qr}x{tamano_qr} px)",
+                width=min(tamano_qr, 340),
+            )
+            st.download_button(
+                f"⬇️ Descargar QR SaBi.apk ({tamano_qr} px)",
+                data=qr_apk_png,
+                file_name=f"QR_APK_SaBi_{tamano_qr}px.png",
+                mime="image/png",
+                key="dl_qr_apk",
+            )
+            st.link_button(
+                "📲 Descarga directa SaBi.apk",
+                url=APK_URL,
+                type="primary",
+            )
+        else:
+            st.info("Configura `apk_url` en Secrets.")
+
