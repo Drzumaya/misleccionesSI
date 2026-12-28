@@ -17,21 +17,37 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      #MainMenu {visibility: hidden;}
-      footer {visibility: hidden;}
-      header[data-testid="stHeader"] {visibility: hidden; height: 0px;}
-      .stAppDeployButton {display: none !important;}
-      div[data-testid="stToolbar"] {display: none !important;}
-      div[data-testid="stDecoration"] {display: none !important;}
-      div[data-testid="stStatusWidget"] {display: none !important;}
-      ._profileContainer_gzau3_53, ._container_gzau3_1, [data-testid="manage-app-button"] {
+      #MainMenu, footer, header[data-testid="stHeader"] {
         display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
       }
-      .block-container {padding-top: 1.2rem !important;}
+      .stAppDeployButton,
+      div[data-testid="stToolbar"],
+      div[data-testid="stDecoration"],
+      div[data-testid="stStatusWidget"],
+      div[data-testid="manage-app-button"],
+      a[href*="streamlit.io"],
+      a[href*="github.com"],
+      [class*="viewerBadge"],
+      [class*="profileContainer"],
+      [class*="StatusWidget"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+      .block-container {
+        padding-top: 0.8rem !important;
+        padding-bottom: 1rem !important;
+      }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
 
 def obtener_link(clave: str) -> str:
     try:
