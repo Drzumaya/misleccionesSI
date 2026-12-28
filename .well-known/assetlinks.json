@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.drzumaya.twa",
+        "sha256_cert_fingerprints": ["84:D3:F0:88:74:87:35:38:03:4E:DB:C7:1C:CF:5D:63:76:82:74:F6:FC:8B:C9:C4:B9:06:9D:CF:F6:0A:4B:B7"]
+      }
+    }]
