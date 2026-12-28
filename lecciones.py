@@ -37,7 +37,17 @@ st.markdown(
 
 
 
-APP_URL = "https://saludenlabiblia.streamlit.app/"
+def obtener_link(clave: str) -> str:
+    try:
+        return st.secrets["links"][clave]
+    except Exception:
+        return ""
+
+APP_URL = obtener_link("app_url")
+STREAMLIT_URL = obtener_link("streamlit_url")
+APK_URL = obtener_link("apk_url")
+
+
 AUTOR = "Prof. Jacob Zumaya Prianti"
 
 LECCIONES = {
