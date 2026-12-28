@@ -1436,29 +1436,40 @@ with tab_qr:
     url_qr = st.text_input(
         "Enlace de destino del QR:",
         value=APP_URL,
-        help="Verifica que coincida con la dirección exacta de tu app en Streamlit o GitHub Pages.",
-    )
-    st.write(
-        f"Escanea o descarga el código QR oficial de **{url_qr}** para proyectar en el templo, imprimir en boletines o compartir por WhatsApp."
+        help="Se carga automáticamente desde los Secrets de la aplicación.",
     )
 
-    tamano_qr = st.slider(
-        "Expandir tamaño del QR (píxeles):",
-        min_value=250,
-        max_value=1200,
-        value=500,
-        step=50,
-    )
-    qr_png = generar_qr_png(url_qr.strip() or APP_URL, tamano_px=tamano_qr)
+    destino_qr = url_qr.strip() or APP_URL
+    if destino_qr:
+        st.write(
+            f"Escanea o descarga el código QR oficial de **{destino_qr}** para proyectar en el templo, imprimir en boletines o compartir por WhatsApp."
+        )
 
-    st.image(
-        qr_png,
-        caption=f"QR Oficial ({tamano_qr}x{tamano_qr} px) — {url_qr}",
-        width=min(tamano_qr, 650),
-    )
-    st.download_button(
-        f"⬇️ Descargar QR en PNG ({tamano_qr}x{tamano_qr} px)",
-        data=qr_png,
-        file_name=f"QR_Salud_En_La_Biblia_{tamano_qr}px.png",
-        mime="image/png",
-    )
+        tamano_qr = st.slider(
+            "Expandir tamaño del QR (píxeles):",
+            min_value=250,
+            max_value=1200,
+            value=500,
+            step=50,
+        )
+        qr_png = generar_qr_png(destino_qr, tamano_px=tamano_qr)
+
+        st.image(
+            qr_png,
+            caption=f"QR Oficial ({tamano_qr}x{tamano_qr} px) — {destino_qr}",
+            width=min(tamano_qr, 650),
+        )
+        st.download_button(
+            f"⬇️ Descargar QR en PNG ({tamano_qr}x{tamano_qr} px)",
+            data=qr_png,
+            file_name=f"QR_Salud_En_La_Biblia_{tamano_qr}px.png",
+            mime="image/png",
+        )
+    else:
+        st.info("Configura `app_url` en los Secrets de Streamlit para generar el código QR.")
+
+    if APK_URL:
+        st.divider()
+        st.subheader("📲 Descargar Aplicación para Android (SaBi.apk)")
+        st.write("Instala directamente la aplicación oficial en tu teléfono Android:")
+        st.link_button("⬇️ Descargar SaBi.apk para Android", url=APK_URL, type="primary")
