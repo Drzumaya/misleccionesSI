@@ -14,34 +14,25 @@ st.set_page_config(
     layout="centered",
 )
 
+
 st.markdown(
     """
     <style>
-      #MainMenu, footer, header[data-testid="stHeader"] {
-        display: none !important;
-        visibility: hidden !important;
-        height: 0 !important;
-      }
+      #MainMenu, footer, header,
+      [data-testid="stToolbar"],
+      [data-testid="stDecoration"],
+      [data-testid="stStatusWidget"],
+      [data-testid="manage-app-button"],
       .stAppDeployButton,
-      div[data-testid="stToolbar"],
-      div[data-testid="stDecoration"],
-      div[data-testid="stStatusWidget"],
-      div[data-testid="manage-app-button"],
-      a[href*="streamlit.io"],
       a[href*="github.com"],
-      [class*="viewerBadge"],
-      [class*="profileContainer"],
-      [class*="StatusWidget"] {
+      a[href*="streamlit.io"] {
         display: none !important;
         visibility: hidden !important;
         opacity: 0 !important;
         pointer-events: none !important;
-        width: 0 !important;
-        height: 0 !important;
       }
       .block-container {
-        padding-top: 0.8rem !important;
-        padding-bottom: 1rem !important;
+        padding-top: 0.6rem !important;
       }
     </style>
     """,
