@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0F2942" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,62 +15,117 @@
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
 
   <style>
-    html, body {
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      background: #0F2942;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-    #btn-instalar {
-      display: none;
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 9999;
-      background: #0F2942;
-      color: #FFFFFF;
-      border: 2px solid #C49A45;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 14px;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      cursor: pointer;
+      min-height: 100vh;
+      display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      background: linear-gradient(160deg, #0F2942 0%, #173F63 100%);
+      color: #FFFFFF;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 20px;
+      text-align: center;
     }
-    #btn-instalar img {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1.5px solid rgba(196, 154, 69, 0.65);
+      border-radius: 18px;
+      padding: 32px 24px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .logo {
+      width: 104px;
+      height: 104px;
+      border-radius: 22px;
+      border: 2px solid #C49A45;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 21px;
+      margin: 0 0 8px 0;
+      line-height: 1.3;
+    }
+    p.sub {
+      font-size: 14px;
+      color: #E2E8F0;
+      margin: 0 0 24px 0;
+      line-height: 1.5;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: #C49A45;
+      color: #0F2942;
+    }
+    .btn-install {
+      display: none;
+      background: #FFFFFF;
+      color: #0F2942;
+    }
+    .btn-apk {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      font-size: 14px;
+    }
+    .autor {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: #CBD5E1;
     }
   </style>
 </head>
 <body>
-  <button id="btn-instalar" type="button">
-    <img src="./icon-192.png" alt="Logo" />
-    <span>Instalar en dispositivo</span>
-  </button>
+  <div class="card">
+    <img src="./icon-192.png" alt="Logo Salud Integral" class="logo" />
+    <h1>Enseñanzas Bíblicas para la Salud Integral</h1>
+    <p class="sub">Ocho dimensiones para la restauración del ser, diagnóstico interactivo y certificado de bautismo timbrado.</p>
 
-  <iframe
-    src="https://saludenlabiblia.streamlit.app"
-    allow="clipboard-write; downloads">
-  </iframe>
+    <a id="btn-abrir" href="https://streamlit.app" class="btn btn-primary">
+      📘 Entrar a las Lecciones
+    </a>
+
+    <button id="btn-instalar" type="button" class="btn btn-install">
+      📲 Instalar App en este dispositivo
+    </button>
+
+    <a href="https://github.com" class="btn btn-apk">
+      ⬇️ Descargar SaBi.apk (Android)
+    </a>
+
+    <div class="autor">Prof. Jacob Zumaya Prianti · Enfoque filosófico y teológico</div>
+  </div>
 
   <script>
+    const APP_STREAMLIT = "https://streamlit.app";
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js");
       });
+    }
+
+    // Si se abre como app instalada (APK o PWA standalone), entra directo a las lecciones
+    const esStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+    if (esStandalone) {
+      window.location.replace(APP_STREAMLIT);
     }
 
     let eventoInstalacion = null;
@@ -86,14 +141,8 @@
       if (!eventoInstalacion) return;
       eventoInstalacion.prompt();
       const { outcome } = await eventoInstalacion.userChoice;
-      if (outcome === "accepted") {
-        btnInstalar.style.display = "none";
-      }
+      if (outcome === "accepted") btnInstalar.style.display = "none";
       eventoInstalacion = null;
-    });
-
-    window.addEventListener("appinstalled", () => {
-      btnInstalar.style.display = "none";
     });
   </script>
 </body>
