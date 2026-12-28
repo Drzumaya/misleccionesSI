@@ -98,7 +98,7 @@
     <h1>Enseñanzas Bíblicas para la Salud Integral</h1>
     <p class="sub">Ocho dimensiones para la restauración del ser, diagnóstico interactivo y certificado de bautismo timbrado.</p>
 
-    <a id="btn-abrir" href="https://saludenlabiblia.streamlit.app" class="btn btn-primary">
+    <a id="btn-abrir" href="#" class="btn btn-primary">
       📘 Entrar a las Lecciones
     </a>
 
@@ -106,7 +106,7 @@
       📲 Instalar App en este dispositivo
     </button>
 
-    <a href="https://github.com" class="btn btn-apk">
+    <a id="btn-apk" href="#" class="btn btn-apk">
       ⬇️ Descargar SaBi.apk (Android)
     </a>
 
@@ -114,23 +114,43 @@
   </div>
 
   <script>
-    const APP_STREAMLIT = "https://streamlit.app";
-
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js");
       });
     }
 
-    // Si se abre como app instalada (APK o PWA standalone), entra directo a las lecciones
+    async function iniciarApp() {
+      let cfg = {};
+      try {
+        const resp = await fetch("./config.json", { cache: "no-store" });
+        cfg = await resp.json();
+      } catch (e) {
+        console.error("No se pudo leer config.json", e);
+      }
+
+      const btnAbrir = document.getElementById("btn-abrir");
+      const btnApk = document.getElementById("btn-apk");
+
+      if (cfg.streamlit_url) {
+        btnAbrir.href = cfg.streamlit_url;
+      }
+      if (cfg.apk_url) {
+        btnApk.href = cfg.apk_url;
+      }
+
       const esStandalone =
         window.matchMedia("(display-mode: standalone)").matches ||
         window.navigator.standalone === true;
 
       if (esStandalone && cfg.streamlit_url) {
-        window.location.replace(cfg.streamlit_url);
+        setTimeout(() => {
+          window.location.href = cfg.streamlit_url;
+        }, 400);
       }
+    }
 
+    iniciarApp();
 
     let eventoInstalacion = null;
     const btnInstalar = document.getElementById("btn-instalar");
@@ -150,4 +170,5 @@
     });
   </script>
 </body>
+
 </html>
