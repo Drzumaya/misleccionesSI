@@ -15,16 +15,26 @@
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
 
   <script>
-    // Si se abre como app instalada en Android (TWA / standalone) o en móvil, salta directo a las lecciones
     const URL_LECCIONES = "https://saludenlabiblia.streamlit.app";
-    const esAppInstalada =
+
+    // 1. Detección inmediata si se abrió desde el ícono de SABI.apk o PWA instalada
+    const abiertaDesdeAppInstalada =
       window.matchMedia("(display-mode: standalone)").matches ||
       window.matchMedia("(display-mode: minimal-ui)").matches ||
       window.navigator.standalone === true ||
       document.referrer.includes("android-app://");
 
-    if (esAppInstalada) {
+    if (abiertaDesdeAppInstalada) {
       window.location.replace(URL_LECCIONES);
+    }
+
+    // 2. Detección desde el navegador Chrome si la app relacionada ya existe en el teléfono
+    if ("getInstalledRelatedApps" in navigator) {
+      navigator.getInstalledRelatedApps().then((apps) => {
+        if (apps && apps.length > 0) {
+          window.location.replace(URL_LECCIONES);
+        }
+      }).catch(() => {});
     }
   </script>
 
@@ -66,7 +76,7 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 13px 18px;
+      padding: 14px 18px;
       margin-bottom: 12px;
       border-radius: 10px;
       font-size: 15px;
@@ -75,13 +85,14 @@
       cursor: pointer;
       border: none;
     }
-    .btn-primary { background: #C49A45; color: #0F2942; }
-    .btn-install { display: none; background: #FFFFFF; color: #0F2942; }
     .btn-apk {
-      background: transparent;
-      color: #FFFFFF;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      font-size: 14px;
+      background: #C49A45;
+      color: #0F2942;
+    }
+    .btn-install {
+      display: none;
+      background: #FFFFFF;
+      color: #0F2942;
     }
     .autor { margin-top: 18px; font-size: 12.5px; color: #CBD5E1; }
   </style>
@@ -90,19 +101,15 @@
   <div class="card">
     <img src="./icon-192.png" alt="Logo Salud Integral" class="logo" />
     <h1>Enseñanzas Bíblicas para la Salud Integral</h1>
-    <p class="sub">Ocho dimensiones para la restauración del ser, diagnóstico interactivo y certificado de bautismo timbrado.</p>
+    <p class="sub">Instala la aplicación oficial en tu dispositivo Android para acceder a las ocho dimensiones de la salud integral y tu certificado timbrado.</p>
 
-    <a href="https://saludenlabiblia.streamlit.app" class="btn btn-primary">
-      📘 Entrar a las Lecciones
+    <a id="btn-apk" href="https://github.com" class="btn btn-apk">
+      ⬇️ Descargar SABI.apk
     </a>
 
     <button id="btn-instalar" type="button" class="btn btn-install">
       📲 Instalar App en este dispositivo
     </button>
-
-    <a href="https://github.com" class="btn btn-apk">
-      ⬇️ Descargar SaBi.apk (Android)
-    </a>
 
     <div class="autor">Prof. Jacob Zumaya Prianti · Enfoque filosófico y teológico</div>
   </div>
@@ -113,6 +120,16 @@
         navigator.serviceWorker.register("./sw.js");
       });
     }
+
+    // Lee el enlace dinámico desde config.json si está disponible
+    fetch("./config.json", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((cfg) => {
+        if (cfg.apk_url) {
+          document.getElementById("btn-apk").href = cfg.apk_url;
+        }
+      })
+      .catch(() => {});
 
     let eventoInstalacion = null;
     const btnInstalar = document.getElementById("btn-instalar");
