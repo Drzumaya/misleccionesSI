@@ -98,7 +98,7 @@
     <h1>Enseñanzas Bíblicas para la Salud Integral</h1>
     <p class="sub">Ocho dimensiones para la restauración del ser, diagnóstico interactivo y certificado de bautismo timbrado.</p>
 
-    <a id="btn-abrir" href="https://streamlit.app" class="btn btn-primary">
+    <a id="btn-abrir" href="https://saludenlabiblia.streamlit.app" class="btn btn-primary">
       📘 Entrar a las Lecciones
     </a>
 
@@ -123,10 +123,14 @@
     }
 
     // Si se abre como app instalada (APK o PWA standalone), entra directo a las lecciones
-    const esStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
-    if (esStandalone) {
-      window.location.replace(APP_STREAMLIT);
-    }
+      const esStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+
+      if (esStandalone && cfg.streamlit_url) {
+        window.location.replace(cfg.streamlit_url);
+      }
+
 
     let eventoInstalacion = null;
     const btnInstalar = document.getElementById("btn-instalar");
