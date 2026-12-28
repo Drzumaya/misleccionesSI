@@ -6,13 +6,27 @@
   <meta name="theme-color" content="#0F2942" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Salud Biblia" />
+  <meta name="apple-mobile-web-app-title" content="SABI" />
   <title>Enseñanzas Bíblicas para la Salud Integral</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
+
+  <script>
+    // Si se abre como app instalada en Android (TWA / standalone) o en móvil, salta directo a las lecciones
+    const URL_LECCIONES = "https://saludenlabiblia.streamlit.app";
+    const esAppInstalada =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: minimal-ui)").matches ||
+      window.navigator.standalone === true ||
+      document.referrer.includes("android-app://");
+
+    if (esAppInstalada) {
+      window.location.replace(URL_LECCIONES);
+    }
+  </script>
 
   <style>
     * { box-sizing: border-box; }
@@ -44,17 +58,8 @@
       border: 2px solid #C49A45;
       margin-bottom: 16px;
     }
-    h1 {
-      font-size: 21px;
-      margin: 0 0 8px 0;
-      line-height: 1.3;
-    }
-    p.sub {
-      font-size: 14px;
-      color: #E2E8F0;
-      margin: 0 0 24px 0;
-      line-height: 1.5;
-    }
+    h1 { font-size: 21px; margin: 0 0 8px 0; line-height: 1.3; }
+    p.sub { font-size: 14px; color: #E2E8F0; margin: 0 0 24px 0; line-height: 1.5; }
     .btn {
       display: flex;
       align-items: center;
@@ -70,26 +75,15 @@
       cursor: pointer;
       border: none;
     }
-    .btn-primary {
-      background: #C49A45;
-      color: #0F2942;
-    }
-    .btn-install {
-      display: none;
-      background: #FFFFFF;
-      color: #0F2942;
-    }
+    .btn-primary { background: #C49A45; color: #0F2942; }
+    .btn-install { display: none; background: #FFFFFF; color: #0F2942; }
     .btn-apk {
       background: transparent;
       color: #FFFFFF;
       border: 1.5px solid rgba(255, 255, 255, 0.45);
       font-size: 14px;
     }
-    .autor {
-      margin-top: 18px;
-      font-size: 12.5px;
-      color: #CBD5E1;
-    }
+    .autor { margin-top: 18px; font-size: 12.5px; color: #CBD5E1; }
   </style>
 </head>
 <body>
@@ -98,7 +92,7 @@
     <h1>Enseñanzas Bíblicas para la Salud Integral</h1>
     <p class="sub">Ocho dimensiones para la restauración del ser, diagnóstico interactivo y certificado de bautismo timbrado.</p>
 
-    <a id="btn-abrir" href="#" class="btn btn-primary">
+    <a href="https://saludenlabiblia.streamlit.app" class="btn btn-primary">
       📘 Entrar a las Lecciones
     </a>
 
@@ -106,7 +100,7 @@
       📲 Instalar App en este dispositivo
     </button>
 
-    <a id="btn-apk" href="#" class="btn btn-apk">
+    <a href="https://github.com" class="btn btn-apk">
       ⬇️ Descargar SaBi.apk (Android)
     </a>
 
@@ -119,38 +113,6 @@
         navigator.serviceWorker.register("./sw.js");
       });
     }
-
-    async function iniciarApp() {
-      let cfg = {};
-      try {
-        const resp = await fetch("./config.json", { cache: "no-store" });
-        cfg = await resp.json();
-      } catch (e) {
-        console.error("No se pudo leer config.json", e);
-      }
-
-      const btnAbrir = document.getElementById("btn-abrir");
-      const btnApk = document.getElementById("btn-apk");
-
-      if (cfg.streamlit_url) {
-        btnAbrir.href = cfg.streamlit_url;
-      }
-      if (cfg.apk_url) {
-        btnApk.href = cfg.apk_url;
-      }
-
-      const esStandalone =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true;
-
-      if (esStandalone && cfg.streamlit_url) {
-        setTimeout(() => {
-          window.location.href = cfg.streamlit_url;
-        }, 400);
-      }
-    }
-
-    iniciarApp();
 
     let eventoInstalacion = null;
     const btnInstalar = document.getElementById("btn-instalar");
@@ -170,5 +132,4 @@
     });
   </script>
 </body>
-
 </html>
