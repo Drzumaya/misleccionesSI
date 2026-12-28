@@ -1,10 +1,10 @@
 {
-  "id": "./index.html",
+  "id": "/misleccionesSI/index.html",
   "name": "Enseñanzas Bíblicas para la Salud Integral",
   "short_name": "Salud Biblia",
   "description": "Ocho dimensiones de la salud integral, diagnóstico Likert, libros descargables en PDF y certificado de bautismo timbrado por el Prof. Jacob Zumaya Prianti.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/misleccionesSI/index.html",
+  "scope": "/misleccionesSI/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
@@ -13,6 +13,11 @@
   "lang": "es-MX",
   "dir": "ltr",
   "categories": ["education", "books", "lifestyle"],
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
   "icons": [
     {
       "src": "./favicon.png",
@@ -30,8 +35,38 @@
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Enseñanzas Bíblicas para la Salud Integral"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Ocho dimensiones de la Salud Integral"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Estudiar Lecciones",
+      "short_name": "Lecciones",
+      "description": "Abrir las ocho dimensiones de la Salud Integral",
+      "url": "/misleccionesSI/index.html",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
     }
   ]
 }
-
