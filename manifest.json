@@ -24,9 +24,17 @@
     "lifestyle"
   ],
   "prefer_related_applications": false,
-  "launch_handler": {
-    "client_mode": "focus-existing"
-  },
+  "related_applications": [
+    {
+      "platform": "play",
+      "id": "io.github.drzumaya.misleccionessi"
+    },
+    {
+      "platform": "webapp",
+      "url": "https://github.io"
+    }
+  ],
+
   "icons": [
     {
       "src": "./favicon.png",
