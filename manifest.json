@@ -6,15 +6,24 @@
   "start_url": "/misleccionesSI/index.html",
   "scope": "/misleccionesSI/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "window-controls-overlay",
+    "fullscreen",
+    "browser"
+  ],
   "orientation": "portrait",
   "background_color": "#0F2942",
   "theme_color": "#0F2942",
   "lang": "es-MX",
   "dir": "ltr",
-  "categories": ["education", "books", "lifestyle"],
+  "categories": [
+    "education",
+    "books",
+    "lifestyle"
+  ],
   "prefer_related_applications": false,
-  "related_applications": [],
   "launch_handler": {
     "client_mode": "focus-existing"
   },
@@ -66,7 +75,12 @@
       "short_name": "Lecciones",
       "description": "Abrir las ocho dimensiones de la Salud Integral",
       "url": "/misleccionesSI/index.html",
-      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
