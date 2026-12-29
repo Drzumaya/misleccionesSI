@@ -719,6 +719,7 @@ LECCIONES = {
         ],
     },
 }
+
 class LibroPDF(FPDF):
     def __init__(self, mostrar_encabezado: bool = True):
         super().__init__(orientation="P", unit="mm", format="Letter")
@@ -734,8 +735,25 @@ class LibroPDF(FPDF):
         self.set_y(25.4)
 
 
+def limpiar_texto_pdf(texto: str) -> str:
+    reemplazos = {
+        "«": '"',
+        "»": '"',
+        "—": "-",
+        "–": "-",
+        "’": "'",
+        "‘": "'",
+        "“": '"',
+        "”": '"',
+        "…": "...",
+    }
+    for k, v in reemplazos.items():
+        texto = texto.replace(k, v)
+    return texto.encode("latin-1", "replace").decode("latin-1")
+
+
 def escribir_referencia_apa7(pdf: FPDF, ref: str):
-    sangria_mm = 12.7  # 0.5 pulgadas exactas según APA 7
+    sangria_mm = 12.7
     ancho_util = pdf.epw
     palabras = limpiar_texto_pdf(ref).split(" ")
     lineas = []
