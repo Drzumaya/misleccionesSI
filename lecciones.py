@@ -9,7 +9,7 @@ import qrcode
 import streamlit as st
 
 st.set_page_config(
-    page_title="Salud en la Biblia — Prof. Jacob Zumaya Prianti",
+    page_title="Salud en la Biblia — Dr. Jacob Zumaya Prianti",
     page_icon="favicon.png",
     layout="centered",
 )
@@ -98,7 +98,7 @@ def obtener_link(clave: str) -> str:
 APP_URL = obtener_link("app_url")
 STREAMLIT_URL = obtener_link("streamlit_url")
 APK_URL = obtener_link("apk_url")
-AUTOR = "Prof. Jacob Zumaya Prianti"
+AUTOR = "Dr. Jacob Zumaya Prianti"
 
 LECCIONES = {
     "1. Salud Física": {
