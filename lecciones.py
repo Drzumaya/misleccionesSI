@@ -932,8 +932,11 @@ def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
         )
         linea_simple(f"Resultado: {total_pts} / 50 puntos | Promedio: {prom:.1f} / 5.0 | Nivel: {nivel}", h=5.5)
     else:
-        linea_simple("Puntaje obtenido: ____ / 50 | Promedio: ____ / 5.0 (10-20 Urgente | 21-32 Formación | 33-42 Firme | 43-50 Madura)", h=5.5)
-    pdf.ln(2.5)
+        bloque_texto(
+            "Puntaje obtenido: ____ / 50 | Promedio: ____ / 5.0 (10-20 Urgente | 21-32 Formación | 33-42 Firme | 43-50 Madura)",
+            h=5.2,
+            align="L",
+        )
 
     # Sección III
     pdf.set_font("Times", "B", 11.5)
