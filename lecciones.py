@@ -1087,7 +1087,7 @@ def _renderizar_libro_pasada(contestadas: bool, mapa_paginas: dict[str, int]) ->
     pdf.set_x(pdf.l_margin)
     pdf.set_font("Times", "B", 10.5)
     pdf.set_text_color(15, 41, 66)
-    pdf.cell(ancho_col_izq, 6, limpiar_texto_pdf("Referencias (Formato APA 7)"))
+    pdf.cell(ancho_col_izq, 6, limpiar_texto_pdf("Referencias"))
     pdf.cell(25.0, 6, f"p. {pag_refs}", align="R", new_x="LMARGIN", new_y="NEXT")
 
     # Páginas de las 8 lecciones
