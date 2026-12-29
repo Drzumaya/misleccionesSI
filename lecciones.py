@@ -858,7 +858,7 @@ def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
     linea_simple("Sección I. Preguntas de aplicación práctica", h=6)
     pdf.ln(1)
 
-    for idx, (preg, cita, orientacion) in enumerate(datos["preguntas"], start=1):
+    for idx, (preg, cita, orientacion, principio_ben, consecuencias_ign) in enumerate(datos["preguntas"], start=1):
         pdf.set_font("Times", "B", 10.2)
         pdf.set_text_color(20, 20, 20)
         bloque_texto(f"{idx}. {preg}", h=5, align="J")
@@ -879,8 +879,11 @@ def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
         pdf.set_text_color(65, 65, 65)
         bloque_texto(f"Cita bíblica: {cita}", h=4.7, align="J")
         pdf.set_font("Times", "", 9.2)
-        bloque_texto(f"Orientación práctica: {orientacion}", h=4.6, align="J")
-        pdf.ln(2)
+        pdf.set_text_color(30, 30, 30)
+        bloque_texto(f"- Orientación práctica: {orientacion}", h=4.6, align="J")
+        bloque_texto(f"- El principio bíblico y sus beneficios: {principio_ben}", h=4.6, align="J")
+        bloque_texto(f"- Posibles consecuencias de ignorar el principio bíblico: {consecuencias_ign}", h=4.6, align="J")
+        pdf.ln(2.5)
 
     # Sección II
     pdf.set_font("Times", "B", 11.5)
@@ -1297,18 +1300,19 @@ with tab_lecciones:
         st.markdown(f"**Últimos hallazgos y tendencias globales:** {pan['hallazgos']}")
 
     st.markdown("### Sección I. Preguntas de aplicación práctica")
-    respuestas_abiertas = []
-    for idx, (preg, cita, orientacion) in enumerate(datos["preguntas"], start=1):
+    for idx, (preg, cita, orientacion, principio_ben, consecuencias_ign) in enumerate(datos["preguntas"], start=1):
         st.markdown(f"**{idx}. {preg}**")
-        resp = st.text_area(
+        st.text_area(
             f"Respuesta {idx}:",
             key=f"resp_{dimension}_{idx}",
             placeholder="Escribe aquí tu respuesta reflexiva...",
             height=80,
         )
         st.markdown(f"> *Cita bíblica:* {cita}")
-        st.caption(f"**Orientación práctica:** {orientacion}")
-        respuestas_abiertas.append({"pregunta": preg, "respuesta": resp})
+        st.markdown(f"- **Orientación práctica:** {orientacion}")
+        st.markdown(f"- **El principio bíblico y sus beneficios:** {principio_ben}")
+        st.markdown(f"- **Posibles consecuencias de ignorar el principio bíblico:** {consecuencias_ign}")
+        st.markdown("")
 
     st.divider()
     st.markdown("### Sección II. Diagnóstico de la Salud Integral (Escala Likert 1 a 5)")
@@ -1467,37 +1471,15 @@ with tab_lecciones:
     if not leccion_completa:
         st.warning(f"Para habilitar la descarga en PDF de esta lección, completa: **{', '.join(elementos_faltantes)}**.")
 
-    col_d1, col_d2 = st.columns(2)
-    with col_d1:
-        pdf_leccion_bytes = generar_leccion_pdf(dimension) if leccion_completa else b""
-        st.download_button(
-            "⬇️ Descargar Lección Contestada (PDF)",
-            data=pdf_leccion_bytes,
-            file_name=f"{dimension[:14].replace(' ', '_').replace('.', '')}_contestada.pdf",
-            mime="application/pdf",
-            disabled=not leccion_completa,
-        )
-    with col_d2:
-        resumen_json = {
-            "autor": AUTOR,
-            "dimension": dimension,
-            "contestada": leccion_completa,
-            "puntaje_total": total_pts,
-            "promedio": promedio_pts,
-            "nivel": nivel,
-            "respuestas": respuestas_abiertas,
-            "compromiso": compromiso,
-            "compromiso_aceptado": acepto_compromiso,
-            "firmante": firma_nombre,
-            "fecha": str(fecha_comp),
-            "plan_accion": {"corto": plan_corto, "mediano": plan_mediano, "largo": plan_largo},
-        }
-        st.download_button(
-            "Descargar respaldo (JSON)",
-            data=json.dumps(resumen_json, ensure_ascii=False, indent=2).encode("utf-8"),
-            file_name=f"evaluacion_{dimension[:12].replace(' ', '_').lower()}.json",
-            mime="application/json",
-        )
+    pdf_leccion_bytes = generar_leccion_pdf(dimension) if leccion_completa else b""
+    st.download_button(
+        "⬇️ Descargar Lección Contestada (PDF)",
+        data=pdf_leccion_bytes,
+        file_name=f"{dimension[:14].replace(' ', '_').replace('.', '')}_contestada.pdf",
+        mime="application/pdf",
+        disabled=not leccion_completa,
+    )
+
 # ------------------------------------------------------------------------------
 # PESTAÑA 2: CERTIFICADO DE BAUTISMO TIMBRADO (VISIBLE SOLO AL COMPLETAR LAS 8)
 # ------------------------------------------------------------------------------
