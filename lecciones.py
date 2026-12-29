@@ -999,25 +999,27 @@ def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
 
 def generar_leccion_pdf(dim: str) -> bytes:
     pdf = LibroPDF(mostrar_encabezado=True)
-    pdf.set_margins(25.4, 25.4, 25.4)
+    pdf.set_margins(32.0, 25.4, 25.4)  # Izquierdo 32 mm (engargolado), Superior 25.4 mm, Derecho 25.4 mm
     pdf.set_auto_page_break(auto=True, margin=25.4)
+
     pdf.add_page()
     escribir_contenido_leccion(pdf, dim, contestada=True)
     return bytes(pdf.output())
 
 def _renderizar_libro_pasada(contestadas: bool, mapa_paginas: dict[str, int]) -> tuple[bytes, dict[str, int]]:
     pdf = LibroPDF(mostrar_encabezado=True)
-    pdf.set_margins(25.4, 25.4, 25.4)
+    pdf.set_margins(32.0, 25.4, 25.4)  # Izquierdo 32 mm (engargolado), Superior 25.4 mm, Derecho 25.4 mm
     pdf.set_auto_page_break(auto=True, margin=25.4)
 
-    # Página 1: Portada
+
+    # Página 1: Portada (con espacio izquierdo de 24 mm para engargolado)
     pdf.add_page()
     pdf.set_draw_color(15, 41, 66)
     pdf.set_line_width(1.2)
-    pdf.rect(14, 14, 187.9, 251.4)
+    pdf.rect(24.0, 14.0, 177.9, 251.4)
     pdf.set_draw_color(180, 142, 62)
     pdf.set_line_width(0.5)
-    pdf.rect(17, 17, 181.9, 245.4)
+    pdf.rect(27.0, 17.0, 171.9, 245.4)
 
     pdf.set_y(55)
     pdf.set_font("Times", "B", 12)
