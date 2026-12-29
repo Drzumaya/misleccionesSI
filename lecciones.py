@@ -18,25 +18,68 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      #MainMenu, footer, header,
+      #MainMenu, header, footer,
       [data-testid="stToolbar"],
       [data-testid="stDecoration"],
       [data-testid="stStatusWidget"],
       [data-testid="manage-app-button"],
       .stAppDeployButton,
-      a[href*="github.com"],
-      a[href*="streamlit.io"] {
+      .viewerBadge_container__r5tak,
+      .viewerBadge_link__qRIco,
+      [class*="viewerBadge"],
+      [class*="profileContainer"],
+      [class*="StatusWidget"] {
         display: none !important;
         visibility: hidden !important;
         opacity: 0 !important;
+        height: 0 !important;
+        width: 0 !important;
         pointer-events: none !important;
       }
       .block-container {
-        padding-top: 0.6rem !important;
+        padding-top: 0.8rem !important;
+        padding-bottom: 1rem !important;
       }
     </style>
     """,
     unsafe_allow_html=True,
+)
+
+st.iframe(
+    """
+    <script>
+      function limpiarInterfazStreamlit() {
+        try {
+          const doc = window.parent.document;
+          const selectores = [
+            'header',
+            'footer',
+            '#MainMenu',
+            '[data-testid="stToolbar"]',
+            '[data-testid="stDecoration"]',
+            '[data-testid="stStatusWidget"]',
+            '[data-testid="manage-app-button"]',
+            '.stAppDeployButton',
+            '[class*="viewerBadge"]',
+            '[class*="profileContainer"]',
+            'a[href*="streamlit.io"]',
+            'a[href*="github.com"]'
+          ];
+          selectores.forEach(sel => {
+            doc.querySelectorAll(sel).forEach(el => {
+              el.style.setProperty('display', 'none', 'important');
+              el.style.setProperty('visibility', 'hidden', 'important');
+              el.style.setProperty('opacity', '0', 'important');
+              el.style.setProperty('pointer-events', 'none', 'important');
+            });
+          });
+        } catch (e) {}
+      }
+      limpiarInterfazStreamlit();
+      setInterval(limpiarInterfazStreamlit, 500);
+    </script>
+    """,
+    height=0,
 )
 
 
