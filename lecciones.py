@@ -18,29 +18,30 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      #MainMenu, header, footer,
-      iframe[height="1"],
-      [data-testid="stToolbar"],
-      [data-testid="stDecoration"],
-      [data-testid="stStatusWidget"],
-      [data-testid="manage-app-button"],
-      .stAppDeployButton,
-      .viewerBadge_container__r5tak,
-      .viewerBadge_link__qRIco,
-      [class*="viewerBadge"],
-      [class*="profileContainer"],
-      [class*="StatusWidget"] {
+    header[data-testid="stHeader"],
+    [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
+    [data-testid="stStatusWidget"],
+    [data-testid="manage-app-button"],
+    #MainMenu,
+    footer,
+    iframe[height="1"],
+    div[class*="viewerBadge"],
+    div[class*="profileContainer"],
+    div[class*="profilePreview"],
+    div[class*="_container_gzau3"],
+    div[class*="_terminalButton_"],
+    a[href*="streamlit.io/cloud"],
+    a[href*="share.streamlit.io"],
+    a[href*="github.com"] {
         display: none !important;
         visibility: hidden !important;
         opacity: 0 !important;
-        height: 0 !important;
-        width: 0 !important;
         pointer-events: none !important;
-      }
-      .block-container {
+    }
+    .block-container {
         padding-top: 0.8rem !important;
-        padding-bottom: 1rem !important;
-      }
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -49,39 +50,43 @@ st.markdown(
 st.iframe(
     """
     <script>
-      function limpiarInterfazStreamlit() {
-        try {
-          const doc = window.parent.document;
-          const selectores = [
-            'header',
-            'footer',
-            '#MainMenu',
-            '[data-testid="stToolbar"]',
-            '[data-testid="stDecoration"]',
-            '[data-testid="stStatusWidget"]',
+    (function ocultarBadgesCEI() {
+        const selectors = [
             '[data-testid="manage-app-button"]',
-            '.stAppDeployButton',
-            '[class*="viewerBadge"]',
-            '[class*="profileContainer"]',
-            'a[href*="streamlit.io"]',
+            '[data-testid="stStatusWidget"]',
+            'div[class*="viewerBadge"]',
+            'div[class*="profileContainer"]',
+            'div[class*="profilePreview"]',
+            'div[class*="_container_gzau3"]',
+            'div[class*="_terminalButton_"]',
+            'a[href*="streamlit.io/cloud"]',
+            'a[href*="share.streamlit.io"]',
             'a[href*="github.com"]'
-          ];
-          selectores.forEach(sel => {
-            doc.querySelectorAll(sel).forEach(el => {
-              el.style.setProperty('display', 'none', 'important');
-              el.style.setProperty('visibility', 'hidden', 'important');
-              el.style.setProperty('opacity', '0', 'important');
-              el.style.setProperty('pointer-events', 'none', 'important');
+        ];
+        function limpiar(doc) {
+            if (!doc) return;
+            selectors.forEach(sel => {
+                doc.querySelectorAll(sel).forEach(el => {
+                    el.style.setProperty('display', 'none', 'important');
+                    el.style.setProperty('visibility', 'hidden', 'important');
+                    el.style.setProperty('opacity', '0', 'important');
+                    el.style.setProperty('pointer-events', 'none', 'important');
+                });
             });
-          });
-        } catch (e) {}
-      }
-      limpiarInterfazStreamlit();
-      setInterval(limpiarInterfazStreamlit, 500);
+        }
+        const run = () => {
+            limpiar(document);
+            try { limpiar(window.parent.document); } catch (e) {}
+            try { limpiar(window.top.document); } catch (e) {}
+        };
+        run();
+        setInterval(run, 800);
+    })();
     </script>
     """,
     height=1,
 )
+
 
 
 def obtener_link(clave: str) -> str:
