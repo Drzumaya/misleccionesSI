@@ -19,6 +19,7 @@ st.markdown(
     """
     <style>
       #MainMenu, header, footer,
+      iframe[height="1"],
       [data-testid="stToolbar"],
       [data-testid="stDecoration"],
       [data-testid="stStatusWidget"],
