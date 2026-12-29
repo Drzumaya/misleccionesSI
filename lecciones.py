@@ -720,38 +720,42 @@ LECCIONES = {
     },
 }
 class LibroPDF(FPDF):
-    def __init__(self, mostrar_pie: bool = True):
+    def __init__(self, mostrar_encabezado: bool = True):
         super().__init__(orientation="P", unit="mm", format="Letter")
-        self.mostrar_pie = mostrar_pie
+        self.mostrar_encabezado = mostrar_encabezado
 
-    def footer(self):
-        if not self.mostrar_pie or self.page_no() == 1:
+    def header(self):
+        if not self.mostrar_encabezado:
             return
-        self.set_y(-15)
-        self.set_font("Times", "I", 9)
-        self.set_text_color(100, 100, 100)
-        self.cell(
-            0,
-            8,
-            limpiar_texto_pdf(f"Enseñanzas Bíblicas para la Salud Integral — Página {self.page_no()}"),
-            align="C",
-        )
+        self.set_y(12.7)
+        self.set_font("Times", "", 11)
+        self.set_text_color(40, 40, 40)
+        self.cell(0, 6, f"{self.page_no()}", align="R")
+        self.set_y(25.4)
 
-def limpiar_texto_pdf(texto: str) -> str:
-    reemplazos = {
-        "«": '"',
-        "»": '"',
-        "—": "-",
-        "–": "-",
-        "’": "'",
-        "‘": "'",
-        "“": '"',
-        "”": '"',
-        "…": "...",
-    }
-    for k, v in reemplazos.items():
-        texto = texto.replace(k, v)
-    return texto.encode("latin-1", "replace").decode("latin-1")
+
+def escribir_referencia_apa7(pdf: FPDF, ref: str):
+    sangria_mm = 12.7  # 0.5 pulgadas exactas según APA 7
+    ancho_util = pdf.epw
+    palabras = limpiar_texto_pdf(ref).split(" ")
+    lineas = []
+    linea_actual = ""
+
+    for palabra in palabras:
+        limite = ancho_util if len(lineas) == 0 else (ancho_util - sangria_mm)
+        prueba = f"{linea_actual} {palabra}".strip()
+        if pdf.get_string_width(prueba) <= limite:
+            linea_actual = prueba
+        else:
+            lineas.append(linea_actual)
+            linea_actual = palabra
+    if linea_actual:
+        lineas.append(linea_actual)
+
+    for i, l in enumerate(lineas):
+        pdf.set_x(pdf.l_margin if i == 0 else pdf.l_margin + sangria_mm)
+        pdf.cell(0, 6.2, l, align="L", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(1.2)
 
 def extraer_firma_png(dim: str) -> bytes | None:
     raw = st.session_state.get(f"firma_png_{dim}")
@@ -976,16 +980,17 @@ def escribir_contenido_leccion(pdf: FPDF, dim: str, contestada: bool = True):
         bloque_texto(ref, h=4.6, align="L")
 
 def generar_leccion_pdf(dim: str) -> bytes:
-    pdf = LibroPDF(mostrar_pie=True)
-    pdf.set_margins(22, 20, 22)
-    pdf.set_auto_page_break(auto=True, margin=20)
+    pdf = LibroPDF(mostrar_encabezado=True)
+    pdf.set_margins(25.4, 25.4, 25.4)
+    pdf.set_auto_page_break(auto=True, margin=25.4)
     pdf.add_page()
     escribir_contenido_leccion(pdf, dim, contestada=True)
     return bytes(pdf.output())
+
 def _renderizar_libro_pasada(contestadas: bool, mapa_paginas: dict[str, int]) -> tuple[bytes, dict[str, int]]:
-    pdf = LibroPDF(mostrar_pie=True)
-    pdf.set_margins(22, 20, 22)
-    pdf.set_auto_page_break(auto=True, margin=20)
+    pdf = LibroPDF(mostrar_encabezado=True)
+    pdf.set_margins(25.4, 25.4, 25.4)
+    pdf.set_auto_page_break(auto=True, margin=25.4)
 
     # Página 1: Portada
     pdf.add_page()
@@ -1027,19 +1032,20 @@ def _renderizar_libro_pasada(contestadas: bool, mapa_paginas: dict[str, int]) ->
     pdf.cell(pdf.epw, 7, limpiar_texto_pdf("Enfoque filosófico y teológico"), align="C", new_x="LMARGIN", new_y="NEXT")
     pdf.cell(pdf.epw, 7, limpiar_texto_pdf(f"Fecha de emisión: {date.today()}"), align="C", new_x="LMARGIN", new_y="NEXT")
 
-    # Página 2: Índice temático con números de página
+    # Página 2: Índice temático con números de página (incluye Referencias APA 7)
     pdf.add_page()
-    pdf.set_font("Times", "B", 17)
+    pdf.set_font("Times", "B", 16)
     pdf.set_text_color(15, 41, 66)
     pdf.cell(pdf.epw, 10, limpiar_texto_pdf("ÍNDICE TEMÁTICO POR DIMENSIONES"), align="C", new_x="LMARGIN", new_y="NEXT")
     pdf.ln(3)
     pdf.set_draw_color(15, 41, 66)
-    pdf.line(22, pdf.get_y(), 193.9, pdf.get_y())
+    pdf.line(pdf.l_margin, pdf.get_y(), pdf.w - pdf.r_margin, pdf.get_y())
     pdf.ln(6)
 
+    ancho_col_izq = pdf.epw - 25.0
     pdf.set_font("Times", "B", 10.5)
-    pdf.cell(145, 7, limpiar_texto_pdf("Dimensión y temática"), border="B")
-    pdf.cell(26.9, 7, limpiar_texto_pdf("Página"), border="B", align="R", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(ancho_col_izq, 7, limpiar_texto_pdf("Dimensión y temática"), border="B")
+    pdf.cell(25.0, 7, limpiar_texto_pdf("Página"), border="B", align="R", new_x="LMARGIN", new_y="NEXT")
     pdf.ln(2)
 
     for dim, info in LECCIONES.items():
@@ -1047,14 +1053,22 @@ def _renderizar_libro_pasada(contestadas: bool, mapa_paginas: dict[str, int]) ->
         pdf.set_x(pdf.l_margin)
         pdf.set_font("Times", "B", 10.5)
         pdf.set_text_color(15, 41, 66)
-        pdf.cell(145, 6, limpiar_texto_pdf(dim))
-        pdf.cell(26.9, 6, f"p. {pag_num}", align="R", new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(ancho_col_izq, 6, limpiar_texto_pdf(dim))
+        pdf.cell(25.0, 6, f"p. {pag_num}", align="R", new_x="LMARGIN", new_y="NEXT")
 
         pdf.set_x(pdf.l_margin)
         pdf.set_font("Times", "I", 9.5)
         pdf.set_text_color(70, 70, 70)
-        pdf.multi_cell(150, 4.8, limpiar_texto_pdf(info["subtitulo"]), align="L", new_x="LMARGIN", new_y="NEXT")
+        pdf.multi_cell(ancho_col_izq, 4.8, limpiar_texto_pdf(info["subtitulo"]), align="L", new_x="LMARGIN", new_y="NEXT")
         pdf.ln(2.5)
+
+    # Entrada de Referencias en el índice
+    pag_refs = mapa_paginas.get("Referencias", 0)
+    pdf.set_x(pdf.l_margin)
+    pdf.set_font("Times", "B", 10.5)
+    pdf.set_text_color(15, 41, 66)
+    pdf.cell(ancho_col_izq, 6, limpiar_texto_pdf("Referencias (Formato APA 7)"))
+    pdf.cell(25.0, 6, f"p. {pag_refs}", align="R", new_x="LMARGIN", new_y="NEXT")
 
     # Páginas de las 8 lecciones
     paginas_reales: dict[str, int] = {}
@@ -1062,6 +1076,23 @@ def _renderizar_libro_pasada(contestadas: bool, mapa_paginas: dict[str, int]) ->
         pdf.add_page()
         paginas_reales[dim] = pdf.page_no()
         escribir_contenido_leccion(pdf, dim, contestada=contestadas)
+
+    # Sección final consolidada: Referencias (APA 7 con sangría francesa)
+    pdf.add_page()
+    paginas_reales["Referencias"] = pdf.page_no()
+    pdf.set_font("Times", "B", 13)
+    pdf.set_text_color(15, 41, 66)
+    pdf.cell(pdf.epw, 8, "Referencias", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(4)
+
+    todas_refs = sorted(
+        {ref for info in LECCIONES.values() for ref in info["bibliografia"]},
+        key=lambda x: x.lower(),
+    )
+    pdf.set_font("Times", "", 11)
+    pdf.set_text_color(20, 20, 20)
+    for ref in todas_refs:
+        escribir_referencia_apa7(pdf, ref)
 
     return bytes(pdf.output()), paginas_reales
 
