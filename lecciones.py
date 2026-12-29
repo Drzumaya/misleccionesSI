@@ -80,7 +80,7 @@ st.iframe(
       setInterval(limpiarInterfazStreamlit, 500);
     </script>
     """,
-    height=0,
+    height=1,
 )
 
 
